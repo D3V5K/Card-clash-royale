@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clash Royale Card Collection</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clash Royale Card Collection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Oswald:wght@500;600&display=swap"
+    rel="stylesheet">
 </head>
 <style>
   :root {
@@ -17,7 +20,7 @@
     --bg-card-dark: #121c3f;
     --bg-header: rgba(10, 16, 44, 0.9);
     --bg-modal: rgba(6, 12, 36, 0.95);
-    
+
     /* Card Colors with enhancements */
     --card-common: linear-gradient(145deg, #D4D4D4, #9e9e9e);
     --card-common-border: #b0b0b0;
@@ -29,18 +32,18 @@
     --card-legendary-border: #E2B800;
     --card-champion: linear-gradient(145deg, #FFCC00, #C29A00);
     --card-champion-border: #ffd633;
-    
+
     /* Accent Colors */
     --accent-attack-red: #E63946;
     --accent-elixir-purple: #AF4CE9;
     --accent-green-ok: #3AD879;
     --accent-tower-blue: #4FA3FF;
     --accent-gold: #FFD700;
-    
+
     /* Shadows */
     --shadow-card: rgba(0, 0, 0, 0.4);
     --shadow-light: rgba(255, 255, 255, 0.1);
-    
+
     /* Text Colors */
     --text-primary: #ffffff;
     --text-secondary: #d0d7f0;
@@ -73,7 +76,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: 
+    background-image:
       radial-gradient(circle at 20% 30%, rgba(42, 77, 191, 0.1) 0%, transparent 20%),
       radial-gradient(circle at 80% 70%, rgba(175, 76, 233, 0.08) 0%, transparent 20%);
     z-index: -1;
@@ -145,10 +148,23 @@
     box-shadow: 0 0 10px rgba(175, 76, 233, 0.5);
   }
 
-  .btn-common.active { background: var(--card-common); color: #333; }
-  .btn-rare.active { background: var(--card-rare); }
-  .btn-epic.active { background: var(--card-epic); }
-  .btn-legendary.active { background: var(--card-legendary); color: #333; }
+  .btn-common.active {
+    background: var(--card-common);
+    color: #333;
+  }
+
+  .btn-rare.active {
+    background: var(--card-rare);
+  }
+
+  .btn-epic.active {
+    background: var(--card-epic);
+  }
+
+  .btn-legendary.active {
+    background: var(--card-legendary);
+    color: #333;
+  }
 
   /* Cards Container */
   #cards-container {
@@ -186,11 +202,25 @@
     z-index: 1;
   }
 
-  .card.common::before { background: linear-gradient(to right, #D4D4D4, #9e9e9e); }
-  .card.rare::before { background: linear-gradient(to right, #FFA500, #cc8400); }
-  .card.epic::before { background: linear-gradient(to right, #9B3BFF, #6A1FCB); }
-  .card.legendary::before { background: linear-gradient(to right, #F7E7A9, #d4c276); }
-  .card.champion::before { background: linear-gradient(to right, #FFCC00, #C29A00); }
+  .card.common::before {
+    background: linear-gradient(to right, #D4D4D4, #9e9e9e);
+  }
+
+  .card.rare::before {
+    background: linear-gradient(to right, #FFA500, #cc8400);
+  }
+
+  .card.epic::before {
+    background: linear-gradient(to right, #9B3BFF, #6A1FCB);
+  }
+
+  .card.legendary::before {
+    background: linear-gradient(to right, #F7E7A9, #d4c276);
+  }
+
+  .card.champion::before {
+    background: linear-gradient(to right, #FFCC00, #C29A00);
+  }
 
   .card-img-container {
     width: 180px;
@@ -208,18 +238,22 @@
     background: var(--card-common);
     border: 4px solid var(--card-common-border);
   }
+
   .card.rare .card-img-container {
     background: var(--card-rare);
     border: 4px solid var(--card-rare-border);
   }
+
   .card.epic .card-img-container {
     background: var(--card-epic);
     border: 4px solid var(--card-epic-border);
   }
+
   .card.legendary .card-img-container {
     background: var(--card-legendary);
     border: 4px solid var(--card-legendary-border);
   }
+
   .card.champion .card-img-container {
     background: var(--card-champion);
     border: 4px solid var(--card-champion-border);
@@ -263,11 +297,30 @@
     letter-spacing: 1px;
   }
 
-  .common .card-rarity { background: var(--card-common); color: #333; }
-  .rare .card-rarity { background: var(--card-rare); color: #333; }
-  .epic .card-rarity { background: var(--card-epic); color: white; }
-  .legendary .card-rarity { background: var(--card-legendary); color: #333; }
-  .champion .card-rarity { background: var(--card-champion); color: #333; }
+  .common .card-rarity {
+    background: var(--card-common);
+    color: #333;
+  }
+
+  .rare .card-rarity {
+    background: var(--card-rare);
+    color: #333;
+  }
+
+  .epic .card-rarity {
+    background: var(--card-epic);
+    color: white;
+  }
+
+  .legendary .card-rarity {
+    background: var(--card-legendary);
+    color: #333;
+  }
+
+  .champion .card-rarity {
+    background: var(--card-champion);
+    color: #333;
+  }
 
   /* Card Details Button */
   .card-details-btn {
@@ -551,34 +604,34 @@
       gap: 20px;
       padding: 0 10px;
     }
-    
+
     .site-title {
       font-size: 2.2rem;
     }
-    
+
     .controls-bar {
       flex-direction: column;
       align-items: center;
     }
-    
+
     .filter-btn {
       width: 200px;
     }
-    
+
     .card-img-container {
       width: 150px;
       height: 150px;
     }
-    
+
     .card img {
       width: 150px;
       height: 150px;
     }
-    
+
     .modal-title {
       font-size: 1.8rem;
     }
-    
+
     .modal-img {
       width: 180px;
       height: 180px;
@@ -589,30 +642,31 @@
     #cards-container {
       grid-template-columns: 1fr;
     }
-    
+
     .site-title {
       font-size: 1.8rem;
     }
-    
+
     body {
       padding: 10px;
     }
-    
+
     .card-modal {
       padding: 20px;
     }
-    
+
     .modal-stats {
       grid-template-columns: 1fr;
     }
   }
 </style>
+
 <body>
   <!-- Header Section -->
   <header>
     <h1 class="site-title">CLASH ROYALE CARDS</h1>
     <p class="site-subtitle">Collect and upgrade your favorite cards from the arena</p>
-    
+
     <!-- Controls Bar -->
     <div class="controls-bar">
       <button class="filter-btn active" data-filter="all">
@@ -660,7 +714,7 @@
           <p class="modal-description" id="modalCardDescription">
             This is a detailed description of the card, including its abilities, strengths, and weaknesses.
           </p>
-          
+
           <div class="modal-stats">
             <div class="modal-stat">
               <div class="modal-stat-value" id="modalAttackStat">75</div>
@@ -679,7 +733,7 @@
               <div class="modal-stat-label">Deploy Speed</div>
             </div>
           </div>
-          
+
           <div class="modal-abilities">
             <h3 class="abilities-title">Special Abilities</h3>
             <div class="ability">
@@ -691,10 +745,11 @@
               <span id="modalAbility2">Can target both ground and air units</span>
             </div>
           </div>
-         
+
         </div>
       </div>
     </div>
+
   </div>
 
   <!-- Footer -->
@@ -706,11 +761,11 @@
   <script>
     // Enhanced card data with descriptions and abilities
     const cards = [
-      { 
-        name: "Tower Princess", 
-        type: "Tower Troop", 
-        rarity: "common", 
-        img: "img/Tower-princess.png", 
+      {
+        name: "Tower Princess",
+        type: "Tower Troop",
+        rarity: "common",
+        img: "img/Tower-princess.png",
         stats: { attack: 75, defense: 60, cost: 4, speed: "Medium" },
         description: "The Tower Princess is a long-range support unit that can target both ground and air units from the safety of your towers. She provides excellent defensive capabilities.",
         abilities: [
@@ -719,11 +774,11 @@
           "Spawns on your Princess Towers"
         ]
       },
-      { 
-        name: "Cannoneer", 
-        type: "Tower Troop", 
-        rarity: "epic", 
-        img: "img/Cannoneer.png", 
+      {
+        name: "Cannoneer",
+        type: "Tower Troop",
+        rarity: "epic",
+        img: "img/Cannoneer.png",
         stats: { attack: 90, defense: 85, cost: 5, speed: "Slow" },
         description: "The Cannoneer is a powerful defensive unit that deals massive damage to ground troops. His cannonballs can knock back medium-sized units.",
         abilities: [
@@ -732,11 +787,11 @@
           "Only targets ground units"
         ]
       },
-      { 
-        name: "Dagger Duchess", 
-        type: "Tower Troop", 
-        rarity: "legendary", 
-        img: "img/Dagger_Duchess.png", 
+      {
+        name: "Dagger Duchess",
+        type: "Tower Troop",
+        rarity: "legendary",
+        img: "img/Dagger_Duchess.png",
         stats: { attack: 120, defense: 70, cost: 6, speed: "Fast" },
         description: "The Dagger Duchess is a swift assassin who throws poisoned daggers at her enemies. Her attacks apply a damage-over-time poison effect.",
         abilities: [
@@ -745,11 +800,11 @@
           "Throws two daggers at once"
         ]
       },
-      { 
-        name: "Royale Chef", 
-        type: "Support", 
-        rarity: "rare", 
-        img: "img/Royale_Chef_1.png", 
+      {
+        name: "Royale Chef",
+        type: "Support",
+        rarity: "rare",
+        img: "img/Royale_Chef_1.png",
         stats: { attack: 65, defense: 80, cost: 3, speed: "Medium" },
         description: "The Royale Chef throws pots of hot soup at enemies, dealing area damage. He can also heal nearby friendly troops with special recipes.",
         abilities: [
@@ -758,11 +813,11 @@
           "Throws multiple soup pots"
         ]
       },
-      { 
-        name: "Ice Wizard", 
-        type: "Troop", 
-        rarity: "legendary", 
-        img: "img/Ice_Wizard_info.png", 
+      {
+        name: "Ice Wizard",
+        type: "Troop",
+        rarity: "legendary",
+        img: "img/Ice_Wizard_info.png",
         stats: { attack: 70, defense: 60, cost: 3, speed: "Medium" },
         description: "The Ice Wizard slows down enemies with his frosty attacks. He's excellent for crowd control and defending against swarms.",
         abilities: [
@@ -771,11 +826,11 @@
           "Freezes units after consecutive hits"
         ]
       },
-      { 
-        name: "Mega Knight", 
-        type: "Troop", 
-        rarity: "epic", 
-        img: "img/Mega_Knight_4.png", 
+      {
+        name: "Mega Knight",
+        type: "Troop",
+        rarity: "epic",
+        img: "img/Mega_Knight_4.png",
         stats: { attack: 150, defense: 180, cost: 7, speed: "Medium" },
         description: "The Mega Knight leaps into battle, dealing area damage on impact. He's a tanky unit that excels at taking out groups of enemies.",
         abilities: [
@@ -784,11 +839,11 @@
           "High hitpoints for survivability"
         ]
       },
-      { 
-        name: "Archers", 
-        type: "Troop", 
-        rarity: "common", 
-        img: "img/Archer_Aiming.png", 
+      {
+        name: "Archers",
+        type: "Troop",
+        rarity: "common",
+        img: "img/Archer_Aiming.png",
         stats: { attack: 50, defense: 40, cost: 3, speed: "Medium" },
         description: "A pair of Archers that can target both ground and air units. They provide reliable ranged support from a distance.",
         abilities: [
@@ -797,11 +852,142 @@
           "Fast attack speed"
         ]
       },
-      { 
-        name: "Golden Knight", 
-        type: "Champion", 
-        rarity: "champion", 
-        img: "img/Golden_Knight_card_render.png", 
+
+      {
+        name: "Skeletons",
+        type: "Troop",
+        rarity: "common",
+        img: "img/Skeletons.png",
+        stats: { attack: 40, defense: 30, cost: 1, speed: "Very Fast" },
+        description: "A group of weak skeletons that spawn quickly. Useful for distraction and cheap cycle.",
+        abilities: [
+          "Very cheap elixir cost",
+          "Distracts enemy troops",
+          "Quick spawn speed"
+        ]
+      }, {
+        name: "Knight",
+        type: "Troop",
+        rarity: "common",
+        img: "img/Knight.png",
+        stats: { attack: 70, defense: 150, cost: 3, speed: "Medium" },
+        description: "A sturdy melee fighter — great as mini‑tank or defensive unit.",
+        abilities: [
+          "Decent survivability",
+          "Good for defense or support pushes",
+          "Solid melee damage"
+        ]
+      },
+      {
+        name: "Ice Spirit",
+        type: "Troop / Support",
+        rarity: "common",
+        img: "img/Ice_Spirit.png",
+        stats: { attack: 30, defense: 20, cost: 1, speed: "Very Fast" },
+        description: "Freezes and damages nearby enemies when deployed — great for stalling or support.",
+        abilities: [
+          "Freezes enemy troops briefly",
+          "Cheap elixir cost",
+          "Quick deployment"
+        ]
+      },
+      {
+        name: "Goblin Gang",
+        type: "Troop",
+        rarity: "common",
+        img: "img/Goblin_Gang.png",
+        stats: { attack: 60, defense: 50, cost: 3, speed: "Fast" },
+        description: "Spawns a mix of melee Goblins and Spear Goblins — versatile swarm unit.",
+        abilities: [
+          "Ground and air coverage",
+          "Swarm potential",
+          "Cost-effective defense/offense"
+        ]
+      },
+      {
+        name: "Zap",
+        type: "Spell",
+        rarity: "common",
+        img: "img/Zap.png",
+        stats: { attack: 100, defense: 0, cost: 2, speed: "Instant" },
+        description: "Deals damage and briefly stuns enemy troops and buildings — great for clearing swarms or resetting threats.",
+        abilities: [
+          "Instant damage + stun",
+          "Clears low-health swarms",
+          "Resets charging / special attackers"
+        ]
+      },
+      {
+        name: "Arrows",
+        type: "Spell",
+        rarity: "common",
+        img: "img/Arrows.png",
+        stats: { attack: 80, defense: 0, cost: 3, speed: "Instant" },
+        description: "Shoots a volley of arrows that damage all ground & air units in a wide area — ideal against swarms.",
+        abilities: [
+          "Area damage (ground & air)",
+          "Good for swarm control",
+          "Covers large radius"
+        ]
+      },
+      {
+        name: "Hog Rider",
+        type: "Troop / Win‑Condition",
+        rarity: "rare",
+        img: "img/Hog_Rider.png",
+        stats: { attack: 110, defense: 90, cost: 4, speed: "Fast" },
+        description: "Charges directly toward enemy towers — a classic win‑condition unit.",
+        abilities: [
+          "Targets buildings",
+          "High speed charge",
+          "Tower pressure & chip damage"
+        ]
+      },
+      {
+        name: "Fireball",
+        type: "Spell",
+        rarity: "rare",
+        img: "img/Fireball.png",
+        stats: { attack: 120, defense: 0, cost: 4, speed: "Instant" },
+        description: "Deals heavy area damage — useful against medium‑health troops and tower chip damage.",
+        abilities: [
+          "Splash area damage",
+          "Takes out medium-health troops",
+          "Tower chip potential"
+        ]
+      },
+      {
+        name: "Minions",
+        type: "Troop",
+        rarity: "common",
+        img: "img/Minions.png",
+        stats: { attack: 50, defense: 40, cost: 3, speed: "Fast" },
+        description: "A trio of flying units — good for air support and defense against ground threats.",
+        abilities: [
+          "Air unit — avoids ground-only attackers",
+          "Group damage output",
+          "Versatile offense or defense"
+        ]
+      },
+      {
+        name: "Cannon",
+        type: "Building",
+        rarity: "common",
+        img: "img/Cannon.png",
+        stats: { attack: 90, defense: 200, cost: 3, speed: "Fixed" },
+        description: "Defensive building that targets ground troops — good cheap defense against tanks and pushes.",
+        abilities: [
+          "Stationary defense",
+          "Good against tanks",
+          "Cost-effective building"
+        ]
+      },
+      // champion cards
+      {
+        name: "Golden Knight",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Golden_Knight_card_render.png",
         stats: { attack: 180, defense: 150, cost: 7, speed: "Fast" },
         description: "The Golden Knight charges through enemies, dealing damage to all units in his path. His shield blocks the first attack he receives.",
         abilities: [
@@ -809,7 +995,86 @@
           "Shield that blocks first attack",
           "Ability to dash to distant targets"
         ]
+      },
+      {
+        name: "Archer Queen",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Archer_Queen.png",
+        stats: { attack: 200, defense: 120, cost: 5, speed: "Medium" },
+        description: "A deadly ranged Champion who excels at precision attacks. Her Cloaking Cape ability grants brief invisibility and a huge boost to attack speed.",
+        abilities: [
+          "Cloaking Cape — becomes invisible and attacks faster for short time",
+          "Targets air and ground",
+          "Strong ranged burst damage"
+        ]
+      },
+      {
+        name: "Skeleton King",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Skeleton_King.png",
+        stats: { attack: 140, defense: 220, cost: 4, speed: "Medium" },
+        description: "A tanky champion who gathers souls of fallen troops. His Soul Summoning ability raises skeletons around him, flooding the battlefield.",
+        abilities: [
+          "Soul Summoning — summons skeletons based on fallen troops",
+          "Good for swarm pressure / distraction",
+          "High survivability"
+        ]
+      },
+      {
+        name: "Mighty Miner",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Mighty_Miner.png",
+        stats: { attack: 160, defense: 130, cost: 4, speed: "Medium" },
+        description: "A versatile Champion that tunnels underground and emerges elsewhere — useful for surprise attacks and lane switching. His ability ‘Explosive Escape’ leaves a bomb behind.",
+        abilities: [
+          "Explosive Escape — burrows and leaves bomb at origin",
+          "Surprise building / tower attacks",
+          "Lane‑switching and tactical flexibility"
+        ]
+      },
+      {
+        name: "Monk",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Monk.png",
+        stats: { attack: 150, defense: 180, cost: 5, speed: "Medium" },
+        description: "A balanced Champion with both offense and defense potential. Works well in ground‑based decks and within supportive pushes.",
+        abilities: [
+          "Ground troop — strong melee attacks",
+          "Good survivability and versatility",
+          "Pairs well with support / swarm cards"
+        ]
+      },
+      {
+        name: "Little Prince",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Little_Prince.png",
+        stats: { attack: 170, defense: 140, cost: 3, speed: "Medium" },
+        description: "A newer Champion card — agile and quick. Offers good value‑cost ratio: decent damage and speed with combined flexibility.",
+        abilities: [
+          "Cost‑efficient trooper for fast pushes",
+          "Balanced offense/defense",
+          "Can support building rushes or ground attacks"
+        ]
+      },
+      {
+        name: "Goblinstein",
+        type: "Champion",
+        rarity: "champion",
+        img: "img/Goblinstein.png",
+        stats: { attack: 180, defense: 160, cost: 5, speed: "Medium" },
+        description: "Champion with a unique theme — uses electricity to damage enemies. His special ability hits multiple enemies around him, good for crowd control and surprise attacks.",
+        abilities: [
+          "Lightning Link — electrifies link, damaging nearby enemies",
+          "Effective against grouped troops",
+          "Great for defense or counter‑push"
+        ]
       }
+
     ];
 
     const container = document.getElementById("cards-container");
@@ -820,11 +1085,11 @@
     // Function to render cards
     function renderCards(filter = 'all') {
       container.innerHTML = '';
-      
-      const filteredCards = filter === 'all' 
-        ? cards 
+
+      const filteredCards = filter === 'all'
+        ? cards
         : cards.filter(card => card.rarity === filter);
-      
+
       if (filteredCards.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
@@ -835,15 +1100,15 @@
         `;
         return;
       }
-      
+
       filteredCards.forEach(card => {
         const cardDiv = document.createElement("div");
         cardDiv.className = `card ${card.rarity}`;
-        
-        const imgHTML = card.img 
-          ? `<img src="${card.img}" alt="${card.name}" onerror="this.src='https://via.placeholder.com/140x140/1A2A56/FFFFFF?text=CR'">` 
+
+        const imgHTML = card.img
+          ? `<img src="${card.img}" alt="${card.name}" onerror="this.src='https://via.placeholder.com/140x140/1A2A56/FFFFFF?text=CR'">`
           : `<div class="placeholder-img">${card.name.charAt(0)}</div>`;
-        
+
         cardDiv.innerHTML = `
           <div class="card-img-container">
             ${imgHTML}
@@ -869,13 +1134,13 @@
             <i class="fas fa-info-circle"></i> View Details
           </button>
         `;
-        
+
         container.appendChild(cardDiv);
       });
-      
+
       // Add event listeners to the new detail buttons
       document.querySelectorAll('.card-details-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
           const cardId = parseInt(this.getAttribute('data-card-id'));
           showCardDetails(cardId);
         });
@@ -885,37 +1150,37 @@
     // Function to show card details in modal
     function showCardDetails(cardId) {
       const card = cards[cardId];
-      
+
       // Update modal content with card data
       document.getElementById('modalCardName').textContent = card.name;
       document.getElementById('modalCardType').textContent = card.type;
       document.getElementById('modalCardRarity').textContent = card.rarity.toUpperCase();
       document.getElementById('modalCardDescription').textContent = card.description;
-      
+
       // Update stats
       document.getElementById('modalAttackStat').textContent = card.stats.attack;
       document.getElementById('modalDefenseStat').textContent = card.stats.defense;
       document.getElementById('modalElixirStat').textContent = card.stats.cost;
       document.getElementById('modalSpeedStat').textContent = card.stats.speed;
-      
+
       // Update abilities
       const abilities = card.abilities || ["No special abilities listed", "Standard unit"];
       document.getElementById('modalAbility1').textContent = abilities[0] || "No ability specified";
       document.getElementById('modalAbility2').textContent = abilities[1] || "Standard unit behavior";
-      
+
       // Update image
       const modalImg = document.getElementById('modalCardImage');
       modalImg.src = card.img || 'https://via.placeholder.com/220x220/1A2A56/FFFFFF?text=CR';
       modalImg.alt = card.name;
-      
+
       // Set modal rarity color
       const modalRarity = document.getElementById('modalCardRarity');
       modalRarity.className = 'modal-rarity';
       modalRarity.classList.add(card.rarity);
-      
+
       // Set modal image border based on rarity
       modalImg.style.borderColor = getRarityColor(card.rarity);
-      
+
       // Show the modal
       modal.classList.add('active');
       document.body.style.overflow = 'hidden'; // Prevent scrolling
@@ -941,14 +1206,14 @@
 
     // Close modal when clicking close button or overlay
     closeModalBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function(e) {
+    modal.addEventListener('click', function (e) {
       if (e.target === modal) {
         closeModal();
       }
     });
 
     // Close modal with Escape key
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && modal.classList.contains('active')) {
         closeModal();
       }
@@ -956,11 +1221,11 @@
 
     // Filter button functionality
     filterButtons.forEach(button => {
-      button.addEventListener('click', function() {
+      button.addEventListener('click', function () {
         // Update active button
         filterButtons.forEach(btn => btn.classList.remove('active'));
         this.classList.add('active');
-        
+
         // Get filter value and render cards
         const filter = this.getAttribute('data-filter');
         renderCards(filter);
@@ -971,14 +1236,14 @@
     renderCards();
 
     // Add some visual effects on load
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       // Animate cards on load
       setTimeout(() => {
         const cards = document.querySelectorAll('.card');
         cards.forEach((card, index) => {
           card.style.opacity = '0';
           card.style.transform = 'translateY(20px)';
-          
+
           setTimeout(() => {
             card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
             card.style.opacity = '1';
@@ -989,4 +1254,5 @@
     });
   </script>
 </body>
+
 </html>
