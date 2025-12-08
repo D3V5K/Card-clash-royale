@@ -2,1114 +2,3507 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clash Royale Card Collection</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Oswald:wght@500;600&display=swap"
-    rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Royale Card Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Oswald:wght@500;600&display=swap"
+        rel="stylesheet">
 </head>
 <style>
-  :root {
-    /* Enhanced Color Palette */
-    --bg-dark-royal-blue: #0a102c;
-    --bg-deep-blue: #060c24;
-    --bg-light-royal-blue: #2A4DBF;
-    --bg-soft-gray-blue: #A3B3D1;
-    --bg-card-dark: #121c3f;
-    --bg-header: rgba(10, 16, 44, 0.9);
-    --bg-modal: rgba(6, 12, 36, 0.95);
+    :root {
+        /* Enhanced Color Palette */
+        --bg-dark-royal-blue: #0a102c;
+        --bg-deep-blue: #060c24;
+        --bg-light-royal-blue: #2A4DBF;
+        --bg-soft-gray-blue: #A3B3D1;
+        --bg-card-dark: #121c3f;
+        --bg-header: rgba(10, 16, 44, 0.9);
+        --bg-modal: rgba(6, 12, 36, 0.95);
+        --bg-details-page: #0a102c;
 
-    /* Card Colors with enhancements */
-    --card-common: linear-gradient(145deg, #D4D4D4, #9e9e9e);
-    --card-common-border: #b0b0b0;
-    --card-rare: linear-gradient(145deg, #FFA500, #cc8400);
-    --card-rare-border: #FF8C00;
-    --card-epic: linear-gradient(145deg, #9B3BFF, #6A1FCB);
-    --card-epic-border: #7a2ae6;
-    --card-legendary: linear-gradient(145deg, #F7E7A9, #d4c276);
-    --card-legendary-border: #E2B800;
-    --card-champion: linear-gradient(145deg, #FFCC00, #C29A00);
-    --card-champion-border: #ffd633;
+        /* Card Colors with enhancements */
+        --card-common: linear-gradient(145deg, #D4D4D4, #9e9e9e);
+        --card-common-border: #b0b0b0;
+        --card-rare: linear-gradient(145deg, #FFA500, #cc8400);
+        --card-rare-border: #FF8C00;
+        --card-epic: linear-gradient(145deg, #9B3BFF, #6A1FCB);
+        --card-epic-border: #7a2ae6;
+        --card-legendary: linear-gradient(145deg, #F7E7A9, #d4c276);
+        --card-legendary-border: #E2B800;
+        --card-champion: linear-gradient(145deg, #FFCC00, #C29A00);
+        --card-champion-border: #ffd633;
 
-    /* Accent Colors */
-    --accent-attack-red: #E63946;
-    --accent-elixir-purple: #AF4CE9;
-    --accent-green-ok: #3AD879;
-    --accent-tower-blue: #4FA3FF;
-    --accent-gold: #FFD700;
+        /* Accent Colors */
+        --accent-attack-red: #E63946;
+        --accent-elixir-purple: #AF4CE9;
+        --accent-green-ok: #3AD879;
+        --accent-tower-blue: #4FA3FF;
+        --accent-gold: #FFD700;
 
-    /* Shadows */
-    --shadow-card: rgba(0, 0, 0, 0.4);
-    --shadow-light: rgba(255, 255, 255, 0.1);
+        /* Shadows */
+        --shadow-card: rgba(0, 0, 0, 0.4);
+        --shadow-light: rgba(255, 255, 255, 0.1);
 
-    /* Text Colors */
-    --text-primary: #ffffff;
-    --text-secondary: #d0d7f0;
-    --text-muted: #a0a9cc;
-  }
-
-  /* Reset and Base Styles */
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  /* Body Background */
-  body {
-    background: linear-gradient(180deg, var(--bg-dark-royal-blue), var(--bg-deep-blue));
-    font-family: 'Roboto Condensed', sans-serif;
-    color: var(--text-primary);
-    min-height: 100vh;
-    padding: 20px;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* Background Pattern */
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(42, 77, 191, 0.1) 0%, transparent 20%),
-      radial-gradient(circle at 80% 70%, rgba(175, 76, 233, 0.08) 0%, transparent 20%);
-    z-index: -1;
-  }
-
-  /* Header */
-  header {
-    text-align: center;
-    margin-bottom: 40px;
-    padding-top: 20px;
-  }
-
-  .site-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-    background: linear-gradient(to right, var(--accent-gold), var(--accent-tower-blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  }
-
-  .site-subtitle {
-    color: var(--text-secondary);
-    font-size: 1.2rem;
-    margin-bottom: 30px;
-    letter-spacing: 1px;
-  }
-
-  /* Controls Bar */
-  .controls-bar {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 30px;
-    padding: 15px;
-    background-color: rgba(18, 28, 63, 0.8);
-    border-radius: 12px;
-    border: 1px solid var(--bg-light-royal-blue);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .filter-btn {
-    padding: 10px 20px;
-    background: var(--bg-card-dark);
-    color: var(--text-secondary);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-  }
-
-  .filter-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-  }
-
-  .filter-btn.active {
-    border-color: var(--accent-elixir-purple);
-    color: white;
-    box-shadow: 0 0 10px rgba(175, 76, 233, 0.5);
-  }
-
-  .btn-common.active {
-    background: var(--card-common);
-    color: #333;
-  }
-
-  .btn-rare.active {
-    background: var(--card-rare);
-  }
-
-  .btn-epic.active {
-    background: var(--card-epic);
-  }
-
-  .btn-legendary.active {
-    background: var(--card-legendary);
-    color: #333;
-  }
-
-  /* Cards Container */
-  #cards-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 30px;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  /* Card Styling */
-  .card {
-    border-radius: 20px;
-    padding: 20px;
-    text-align: center;
-    box-shadow: 0 10px 25px var(--shadow-card);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    background-color: var(--bg-card-dark);
-    position: relative;
-    overflow: hidden;
-    border: 2px solid transparent;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 6px;
-    z-index: 1;
-  }
-
-  .card.common::before {
-    background: linear-gradient(to right, #D4D4D4, #9e9e9e);
-  }
-
-  .card.rare::before {
-    background: linear-gradient(to right, #FFA500, #cc8400);
-  }
-
-  .card.epic::before {
-    background: linear-gradient(to right, #9B3BFF, #6A1FCB);
-  }
-
-  .card.legendary::before {
-    background: linear-gradient(to right, #F7E7A9, #d4c276);
-  }
-
-  .card.champion::before {
-    background: linear-gradient(to right, #FFCC00, #C29A00);
-  }
-
-  .card-img-container {
-    width: 180px;
-    height: 180px;
-    margin: 0 auto 20px;
-    position: relative;
-    border-radius: 50%;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .card.common .card-img-container {
-    background: var(--card-common);
-    border: 4px solid var(--card-common-border);
-  }
-
-  .card.rare .card-img-container {
-    background: var(--card-rare);
-    border: 4px solid var(--card-rare-border);
-  }
-
-  .card.epic .card-img-container {
-    background: var(--card-epic);
-    border: 4px solid var(--card-epic-border);
-  }
-
-  .card.legendary .card-img-container {
-    background: var(--card-legendary);
-    border: 4px solid var(--card-legendary-border);
-  }
-
-  .card.champion .card-img-container {
-    background: var(--card-champion);
-    border: 4px solid var(--card-champion-border);
-  }
-
-  .card img {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: contain;
-    z-index: 2;
-    transition: transform 0.5s ease;
-  }
-
-  .card h3 {
-    font-family: 'Oswald', sans-serif;
-    font-size: 1.6rem;
-    margin-bottom: 10px;
-    color: var(--text-primary);
-    min-height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .card-type {
-    color: var(--text-muted);
-    font-size: 1rem;
-    margin-bottom: 5px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .card-rarity {
-    display: inline-block;
-    padding: 6px 15px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-top: 10px;
-    letter-spacing: 1px;
-  }
-
-  .common .card-rarity {
-    background: var(--card-common);
-    color: #333;
-  }
-
-  .rare .card-rarity {
-    background: var(--card-rare);
-    color: #333;
-  }
-
-  .epic .card-rarity {
-    background: var(--card-epic);
-    color: white;
-  }
-
-  .legendary .card-rarity {
-    background: var(--card-legendary);
-    color: #333;
-  }
-
-  .champion .card-rarity {
-    background: var(--card-champion);
-    color: #333;
-  }
-
-  /* Card Details Button */
-  .card-details-btn {
-    margin-top: 15px;
-    padding: 10px 20px;
-    background: linear-gradient(to right, var(--accent-tower-blue), var(--accent-elixir-purple));
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .card-details-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(79, 163, 255, 0.4);
-  }
-
-  .card-details-btn i {
-    font-size: 0.9rem;
-  }
-
-  /* Hover Effects */
-  .card:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-  }
-
-  .card:hover img {
-    transform: scale(1.1);
-  }
-
-  /* Card Stats */
-  .card-stats {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 15px;
-    padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.9rem;
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .stat-value {
-    font-weight: 700;
-    color: var(--accent-gold);
-    font-size: 1.1rem;
-  }
-
-  .stat-label {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    margin-top: 3px;
-  }
-
-  /* Modal for Card Details */
-  .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-
-  .modal-overlay.active {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .card-modal {
-    background: var(--bg-modal);
-    border-radius: 20px;
-    width: 90%;
-    max-width: 800px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 30px;
-    position: relative;
-    transform: translateY(30px);
-    opacity: 0;
-    transition: transform 0.4s ease, opacity 0.4s ease;
-    border: 2px solid var(--bg-light-royal-blue);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-  }
-
-  .modal-overlay.active .card-modal {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 2px solid var(--bg-light-royal-blue);
-  }
-
-  .modal-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: 2.2rem;
-    color: var(--text-primary);
-  }
-
-  .close-modal {
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    font-size: 1.8rem;
-    cursor: pointer;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-  }
-
-  .close-modal:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-  }
-
-  .modal-content {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-  }
-
-  @media (min-width: 768px) {
-    .modal-content {
-      flex-direction: row;
+        /* Text Colors */
+        --text-primary: #ffffff;
+        --text-secondary: #d0d7f0;
+        --text-muted: #a0a9cc;
     }
-  }
 
-  .modal-image-container {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-  .modal-img {
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    object-fit: contain;
-    border: 6px solid;
-  }
+    /* Body Background */
+    body {
+        background: linear-gradient(180deg, var(--bg-dark-royal-blue), var(--bg-deep-blue));
+        font-family: 'Roboto Condensed', sans-serif;
+        color: var(--text-primary);
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+        overflow-x: hidden;
+    }
 
-  .modal-info {
-    flex: 2;
-  }
+    /* Background Pattern */
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+            radial-gradient(circle at 20% 30%, rgba(42, 77, 191, 0.1) 0%, transparent 20%),
+            radial-gradient(circle at 80% 70%, rgba(175, 76, 233, 0.08) 0%, transparent 20%);
+        z-index: -1;
+    }
 
-  .modal-rarity {
-    display: inline-block;
-    padding: 8px 20px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 1rem;
-    margin-bottom: 15px;
-  }
-
-  .modal-type {
-    font-size: 1.2rem;
-    color: var(--text-secondary);
-    margin-bottom: 10px;
-  }
-
-  .modal-description {
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 25px;
-    font-size: 1.05rem;
-  }
-
-  .modal-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
-  }
-
-  .modal-stat {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-  }
-
-  .modal-stat-value {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 5px;
-  }
-
-  .modal-stat-label {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .modal-abilities {
-    margin-top: 20px;
-  }
-
-  .abilities-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    color: var(--accent-gold);
-  }
-
-  .ability {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    padding: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 10px;
-  }
-
-  .ability-icon {
-    color: var(--accent-elixir-purple);
-    font-size: 1.2rem;
-  }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    margin-top: 60px;
-    padding: 20px;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  /* Empty State */
-  .empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-muted);
-    font-size: 1.2rem;
-  }
-
-  .empty-state i {
-    font-size: 3rem;
-    margin-bottom: 20px;
-    display: block;
-    color: var(--bg-light-royal-blue);
-  }
-
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    #cards-container {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 0 10px;
+    /* Header */
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-top: 20px;
     }
 
     .site-title {
-      font-size: 2.2rem;
+        font-family: 'Oswald', sans-serif;
+        font-size: 3rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        background: linear-gradient(to right, var(--accent-gold), var(--accent-tower-blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
 
+    .site-subtitle {
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    /* Controls Bar */
     .controls-bar {
-      flex-direction: column;
-      align-items: center;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+        padding: 15px;
+        background-color: rgba(18, 28, 63, 0.8);
+        border-radius: 12px;
+        border: 1px solid var(--bg-light-royal-blue);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .filter-btn {
-      width: 200px;
+        padding: 10px 20px;
+        background: var(--bg-card-dark);
+        color: var(--text-secondary);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .filter-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .filter-btn.active {
+        border-color: var(--accent-elixir-purple);
+        color: white;
+        box-shadow: 0 0 10px rgba(175, 76, 233, 0.5);
+    }
+
+    .btn-common.active {
+        background: var(--card-common);
+        color: #333;
+    }
+
+    .btn-rare.active {
+        background: var(--card-rare);
+    }
+
+    .btn-epic.active {
+        background: var(--card-epic);
+    }
+
+    .btn-legendary.active {
+        background: var(--card-legendary);
+        color: #333;
+    }
+
+    /* Cards Container */
+    #cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Card Styling */
+    .card {
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 10px 25px var(--shadow-card);
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background-color: var(--bg-card-dark);
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        z-index: 1;
+    }
+
+    .card.common::before {
+        background: linear-gradient(to right, #D4D4D4, #9e9e9e);
+    }
+
+    .card.rare::before {
+        background: linear-gradient(to right, #FFA500, #cc8400);
+    }
+
+    .card.epic::before {
+        background: linear-gradient(to right, #9B3BFF, #6A1FCB);
+    }
+
+    .card.legendary::before {
+        background: linear-gradient(to right, #F7E7A9, #d4c276);
+    }
+
+    .card.champion::before {
+        background: linear-gradient(to right, #FFCC00, #C29A00);
     }
 
     .card-img-container {
-      width: 150px;
-      height: 150px;
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 20px;
+        position: relative;
+        border-radius: 50%;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card.common .card-img-container {
+        background: var(--card-common);
+        border: 4px solid var(--card-common-border);
+    }
+
+    .card.rare .card-img-container {
+        background: var(--card-rare);
+        border: 4px solid var(--card-rare-border);
+    }
+
+    .card.epic .card-img-container {
+        background: var(--card-epic);
+        border: 4px solid var(--card-epic-border);
+    }
+
+    .card.legendary .card-img-container {
+        background: var(--card-legendary);
+        border: 4px solid var(--card-legendary-border);
+    }
+
+    .card.champion .card-img-container {
+        background: var(--card-champion);
+        border: 4px solid var(--card-champion-border);
     }
 
     .card img {
-      width: 150px;
-      height: 150px;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: contain;
+        z-index: 2;
+        transition: transform 0.5s ease;
     }
 
-    .modal-title {
-      font-size: 1.8rem;
+    .card h3 {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+        min-height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    .modal-img {
-      width: 180px;
-      height: 180px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    #cards-container {
-      grid-template-columns: 1fr;
+    .card-type {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
     }
 
-    .site-title {
-      font-size: 1.8rem;
+    .card-rarity {
+        display: inline-block;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        letter-spacing: 1px;
     }
 
-    body {
-      padding: 10px;
+    .common .card-rarity {
+        background: var(--card-common);
+        color: #333;
     }
 
-    .card-modal {
-      padding: 20px;
+    .rare .card-rarity {
+        background: var(--card-rare);
+        color: #333;
     }
 
-    .modal-stats {
-      grid-template-columns: 1fr;
+    .epic .card-rarity {
+        background: var(--card-epic);
+        color: white;
     }
-  }
+
+    .legendary .card-rarity {
+        background: var(--card-legendary);
+        color: #333;
+    }
+
+    .champion .card-rarity {
+        background: var(--card-champion);
+        color: #333;
+    }
+
+    /* Card Details Button */
+    .card-details-btn {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: linear-gradient(to right, var(--accent-tower-blue), var(--accent-elixir-purple));
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .card-details-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(79, 163, 255, 0.4);
+    }
+
+    .card-details-btn i {
+        font-size: 0.9rem;
+    }
+
+    /* Hover Effects */
+    .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Card Stats */
+    .card-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+    }
+
+    .stat {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-value {
+        font-weight: 700;
+        color: var(--accent-gold);
+        font-size: 1.1rem;
+    }
+
+    .stat-label {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        margin-top: 3px;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        margin-top: 60px;
+        padding: 20px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Empty State */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-muted);
+        font-size: 1.2rem;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        display: block;
+        color: var(--bg-light-royal-blue);
+    }
+
+    /* Card Details Page Styles */
+    .card-details-page {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-details-page);
+        z-index: 2000;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .card-details-page.active {
+        display: block;
+    }
+
+    .back-to-main-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 12px 24px;
+        background: linear-gradient(to right, var(--accent-tower-blue), var(--accent-elixir-purple));
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        z-index: 2001;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .back-to-main-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(79, 163, 255, 0.4);
+    }
+
+    .card-details-container {
+        max-width: 1400px;
+        margin: 80px auto 40px;
+        padding: 20px;
+    }
+
+    .card-details-header {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .details-image-container {
+        flex: 0 0 250px;
+    }
+
+    .details-card-img {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        object-fit: contain;
+        border: 6px solid;
+    }
+
+    .details-header-info {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .details-title {
+        font-family: 'Oswald', sans-serif;
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+    }
+
+    .details-type {
+        font-size: 1.3rem;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+    }
+
+    .details-rarity {
+        display: inline-block;
+        padding: 8px 25px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .details-description {
+        color: var(--text-muted);
+        line-height: 1.6;
+        font-size: 1.1rem;
+        max-width: 800px;
+    }
+
+    /* Stats Sections */
+    .details-sections {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .details-section {
+        background: rgba(18, 28, 63, 0.8);
+        border-radius: 15px;
+        padding: 25px;
+        border: 1px solid rgba(42, 77, 191, 0.3);
+    }
+
+    .section-title {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: var(--accent-gold);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title i {
+        color: var(--accent-elixir-purple);
+    }
+
+    /* Character Statistics */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .stat-item {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
+
+    .stat-name {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+
+    .stat-value-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 5px 0;
+    }
+
+    .stat-value-fill {
+        height: 100%;
+        border-radius: 4px;
+    }
+
+    .stat-number {
+        font-weight: 700;
+        color: var(--accent-gold);
+        font-size: 1.1rem;
+    }
+
+    /* Level Statistics */
+    .level-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    .level-table th {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 12px;
+        text-align: left;
+        color: var(--text-secondary);
+        font-weight: 600;
+    }
+
+    .level-table td {
+        padding: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .level-table tr:hover {
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Strategy Tips */
+    .tips-list {
+        list-style: none;
+    }
+
+    .tip-item {
+        padding: 15px;
+        margin-bottom: 15px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        border-left: 4px solid var(--accent-elixir-purple);
+    }
+
+    .tip-item i {
+        color: var(--accent-green-ok);
+        margin-right: 10px;
+    }
+
+    /* Quick Stats */
+    .quick-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .quick-stat {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+    }
+
+    .quick-stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 5px;
+    }
+
+    .quick-stat-label {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    /* Related Cards */
+    .related-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .related-card {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .related-card:hover {
+        transform: translateY(-5px);
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    .related-card-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .related-card-name {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+    }
+
+    .related-card-rarity {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 5px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        #cards-container {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        .site-title {
+            font-size: 2.2rem;
+        }
+
+        .controls-bar {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .filter-btn {
+            width: 200px;
+        }
+
+        .card-img-container {
+            width: 150px;
+            height: 150px;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+        }
+
+        .card-details-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .details-image-container {
+            flex: 0 0 auto;
+        }
+
+        .details-card-img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .details-title {
+            font-size: 2.2rem;
+        }
+
+        .details-sections {
+            grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 480px) {
+        #cards-container {
+            grid-template-columns: 1fr;
+        }
+
+        .site-title {
+            font-size: 1.8rem;
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        .details-card-img {
+            width: 180px;
+            height: 180px;
+        }
+
+        .details-title {
+            font-size: 1.8rem;
+        }
+
+        .quick-stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .related-cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
 </style>
 
 <body>
-  <!-- Header Section -->
-  <header>
-    <h1 class="site-title">CLASH ROYALE CARDS</h1>
-    <p class="site-subtitle">Collect and upgrade your favorite cards from the arena</p>
+    <!-- Header Section -->
+    <header>
+        <h1 class="site-title">CLASH ROYALE CARDS</h1>
+        <p class="site-subtitle">Collect and upgrade your favorite cards from the arena</p>
 
-    <!-- Controls Bar -->
-    <div class="controls-bar">
-      <button class="filter-btn active" data-filter="all">
-        <i class="fas fa-layer-group"></i> All Cards
-      </button>
-      <button class="filter-btn btn-common" data-filter="common">
-        <i class="fas fa-circle"></i> Common
-      </button>
-      <button class="filter-btn btn-rare" data-filter="rare">
-        <i class="fas fa-gem"></i> Rare
-      </button>
-      <button class="filter-btn btn-epic" data-filter="epic">
-        <i class="fas fa-crown"></i> Epic
-      </button>
-      <button class="filter-btn btn-legendary" data-filter="legendary">
-        <i class="fas fa-fire"></i> Legendary
-      </button>
-      <button class="filter-btn" data-filter="champion">
-        <i class="fas fa-trophy"></i> Champion
-      </button>
-    </div>
-  </header>
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-layer-group"></i> All Cards
+            </button>
+            <button class="filter-btn btn-common" data-filter="common">
+                <i class="fas fa-circle"></i> Common
+            </button>
+            <button class="filter-btn btn-rare" data-filter="rare">
+                <i class="fas fa-gem"></i> Rare
+            </button>
+            <button class="filter-btn btn-epic" data-filter="epic">
+                <i class="fas fa-crown"></i> Epic
+            </button>
+            <button class="filter-btn btn-legendary" data-filter="legendary">
+                <i class="fas fa-fire"></i> Legendary
+            </button>
+            <button class="filter-btn" data-filter="champion">
+                <i class="fas fa-trophy"></i> Champion
+            </button>
+        </div>
+    </header>
 
-  <!-- Cards Container -->
-  <main>
-    <div id="cards-container"></div>
-  </main>
+    <!-- Cards Container -->
+    <main>
+        <div id="cards-container"></div>
+    </main>
 
-  <!-- Card Details Modal -->
-  <div class="modal-overlay" id="cardModal">
-    <div class="card-modal">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modalCardName">Card Name</h2>
-        <button class="close-modal" id="closeModal">
-          <i class="fas fa-times"></i>
+    <!-- Card Details Page (Full Screen) -->
+    <div class="card-details-page" id="cardDetailsPage">
+        <button class="back-to-main-btn" id="backToMainBtn">
+            <i class="fas fa-arrow-left"></i> Back to Collection
         </button>
-      </div>
-      <div class="modal-content">
-        <div class="modal-image-container">
-          <img class="modal-img" id="modalCardImage" src="" alt="Card Image">
+
+        <div class="card-details-container" id="cardDetailsContainer">
+            <!-- Content will be dynamically inserted here -->
         </div>
-        <div class="modal-info">
-          <div class="modal-type" id="modalCardType">Troop</div>
-          <div class="modal-rarity" id="modalCardRarity">Common</div>
-          <p class="modal-description" id="modalCardDescription">
-            This is a detailed description of the card, including its abilities, strengths, and weaknesses.
-          </p>
-
-          <div class="modal-stats">
-            <div class="modal-stat">
-              <div class="modal-stat-value" id="modalAttackStat">75</div>
-              <div class="modal-stat-label">Attack Power</div>
-            </div>
-            <div class="modal-stat">
-              <div class="modal-stat-value" id="modalDefenseStat">60</div>
-              <div class="modal-stat-label">Defense</div>
-            </div>
-            <div class="modal-stat">
-              <div class="modal-stat-value" id="modalElixirStat">4</div>
-              <div class="modal-stat-label">Elixir Cost</div>
-            </div>
-            <div class="modal-stat">
-              <div class="modal-stat-value" id="modalSpeedStat">Medium</div>
-              <div class="modal-stat-label">Deploy Speed</div>
-            </div>
-          </div>
-
-          <div class="modal-abilities">
-            <h3 class="abilities-title">Special Abilities</h3>
-            <div class="ability">
-              <i class="fas fa-bolt ability-icon"></i>
-              <span id="modalAbility1">Deals splash damage to multiple targets</span>
-            </div>
-            <div class="ability">
-              <i class="fas fa-shield-alt ability-icon"></i>
-              <span id="modalAbility2">Can target both ground and air units</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
     </div>
 
-  </div>
+    <!-- Footer -->
+    <footer>
+        <p>Clash Royale Card Collection &copy; 2023 | Not affiliated with Supercell</p>
+        <p>This is a fan-made demonstration site for educational purposes.</p>
+    </footer>
 
-  <!-- Footer -->
-  <footer>
-    <p>Clash Royale Card Collection &copy; 2023 | Not affiliated with Supercell</p>
-    <p>This is a fan-made demonstration site for educational purposes.</p>
-  </footer>
+    <script>
+        // Enhanced card data with full details
+        const cards = [
+            {
+                name: "P.E.K.K.A",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/P.E.K.K.A.png",
+                stats: {
+                    attack: 550,
+                    defense: 350,
+                    cost: 7,
+                    speed: "Slow",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 3400
+                },
+                description: "A heavily armored, slow melee fighter. Swings her massive sword to take out towers and enemy troops. She deals massive damage but is easily distracted by swarms.",
+                abilities: [
+                    "Massive single-target damage",
+                    "Slow but powerful attacks",
+                    "Easily distracted by swarm troops"
+                ],
+                characterStats: {
+                    damage: 550,
+                    health: 350,
+                    speed: 30,
+                    range: 25,
+                    costEfficiency: 65,
+                    versatility: 50
+                },
+                levelStats: [
+                    { level: 6, damage: 678, health: 3910, upgradeCost: 2000 },
+                    { level: 7, damage: 746, health: 4301, upgradeCost: 4000 },
+                    { level: 8, damage: 821, health: 4731, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Pair with support troops like Wizard or Electro Wizard",
+                    "Use behind tanks to protect from swarms",
+                    "Great for countering tanks like Golem or Giant"
+                ],
+                quickStats: {
+                    deployTime: "3 sec",
+                    attackSpeed: "1.8 sec",
+                    special: "Heavy Damage"
+                },
+                relatedCards: ["Mega Knight", "Mini P.E.K.K.A", "Giant Skeleton"]
+            },
+            {
+                name: "Balloon",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Balloon.png",
+                stats: {
+                    attack: 600,
+                    defense: 150,
+                    cost: 5,
+                    speed: "Slow",
+                    range: "Melee",
+                    targets: "Buildings",
+                    hitpoints: 1200
+                },
+                description: "As pretty as they are, you won't want a parade of THESE balloons showing up on the horizon. Drops powerful bombs and when shot down, crashes dealing area damage.",
+                abilities: [
+                    "Targets buildings",
+                    "Death damage when destroyed",
+                    "Drops bombs on buildings"
+                ],
+                characterStats: {
+                    damage: 600,
+                    health: 150,
+                    speed: 35,
+                    range: 30,
+                    costEfficiency: 70,
+                    versatility: 65
+                },
+                levelStats: [
+                    { level: 6, damage: 720, health: 1380, upgradeCost: 2000 },
+                    { level: 7, damage: 792, health: 1518, upgradeCost: 4000 },
+                    { level: 8, damage: 871, health: 1670, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Pair with Lava Hound for deadly combo",
+                    "Use Rage spell for faster movement",
+                    "Support with Freeze spell against defenses"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "3 sec",
+                    special: "Death Damage"
+                },
+                relatedCards: ["Lava Hound", "Freeze", "Rage"]
+            },
+            {
+                name: "Golem",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Golem.png",
+                stats: {
+                    attack: 200,
+                    defense: 450,
+                    cost: 8,
+                    speed: "Slow",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 4250
+                },
+                description: "Slow but durable, only attacks buildings. When destroyed, explosively splits into two Golemites and deals area damage! A slow, heavy hitter with a big punch.",
+                abilities: [
+                    "Splits into Golemites on death",
+                    "Death damage when destroyed",
+                    "High hitpoint tank"
+                ],
+                characterStats: {
+                    damage: 200,
+                    health: 450,
+                    speed: 25,
+                    range: 20,
+                    costEfficiency: 60,
+                    versatility: 70
+                },
+                levelStats: [
+                    { level: 6, damage: 240, health: 4890, upgradeCost: 2000 },
+                    { level: 7, damage: 264, health: 5379, upgradeCost: 4000 },
+                    { level: 8, damage: 290, health: 5917, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Place in the very back to build a big push",
+                    "Support with Night Witch and Baby Dragon",
+                    "Use with Lightning to clear enemy defenses"
+                ],
+                quickStats: {
+                    deployTime: "3 sec",
+                    attackSpeed: "2.5 sec",
+                    special: "Death Split"
+                },
+                relatedCards: ["Night Witch", "Baby Dragon", "Lightning"]
+            },
+            {
+                name: "Wizard",
+                type: "Troop",
+                rarity: "rare",
+                img: "img/Wizard.png",
+                stats: {
+                    attack: 130,
+                    defense: 90,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 800
+                },
+                description: "The most awesome man to ever set foot in the Arena, the Wizard will blow you away with his handsomeness... and/or fireballs.",
+                abilities: [
+                    "Splash damage to multiple targets",
+                    "Targets both ground and air",
+                    "High damage output"
+                ],
+                characterStats: {
+                    damage: 130,
+                    health: 90,
+                    speed: 60,
+                    range: 85,
+                    costEfficiency: 70,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 7, damage: 204, health: 960, upgradeCost: 1000 },
+                    { level: 8, damage: 224, health: 1056, upgradeCost: 2000 },
+                    { level: 9, damage: 247, health: 1162, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Place behind tanks for protection",
+                    "Excellent against swarm troops",
+                    "Weak to Fireball - be careful of placement"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.4 sec",
+                    special: "Splash Damage"
+                },
+                relatedCards: ["Ice Wizard", "Electro Wizard", "Executioner"]
+            },
+            {
+                name: "Valkyrie",
+                type: "Troop",
+                rarity: "rare",
+                img: "img/Valkyrie.png",
+                stats: {
+                    attack: 120,
+                    defense: 180,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1800
+                },
+                description: "Tough melee fighter, deals area damage around her. Perfect for taking out hordes of medium sized enemies.",
+                abilities: [
+                    "360-degree splash damage",
+                    "High hitpoints for cost",
+                    "Great against swarm troops"
+                ],
+                characterStats: {
+                    damage: 120,
+                    health: 180,
+                    speed: 60,
+                    range: 35,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 7, damage: 192, health: 2160, upgradeCost: 1000 },
+                    { level: 8, damage: 211, health: 2376, upgradeCost: 2000 },
+                    { level: 9, damage: 232, health: 2614, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Great counter to Witch and Night Witch",
+                    "Use against ground swarms",
+                    "Good mini-tank for support troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Area Damage"
+                },
+                relatedCards: ["Knight", "Dark Prince", "Mega Knight"]
+            },
+            {
+                name: "Baby Dragon",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Baby_Dragon.png",
+                stats: {
+                    attack: 100,
+                    defense: 150,
+                    cost: 4,
+                    speed: "Fast",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 1200
+                },
+                description: "Flying troop that deals area damage. Baby dragons hatch from eggs, fly, and breathe fire. How cute!",
+                abilities: [
+                    "Flying unit",
+                    "Splash damage attacks",
+                    "Targets both ground and air"
+                ],
+                characterStats: {
+                    damage: 100,
+                    health: 150,
+                    speed: 75,
+                    range: 65,
+                    costEfficiency: 80,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 6, damage: 132, health: 1380, upgradeCost: 2000 },
+                    { level: 7, damage: 145, health: 1518, upgradeCost: 4000 },
+                    { level: 8, damage: 160, health: 1670, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Great in Golem and Lava Hound decks",
+                    "Excellent against ground swarms",
+                    "Survives Fireball one level higher"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.8 sec",
+                    special: "Flying Splash"
+                },
+                relatedCards: ["Lava Hound", "Golem", "Inferno Dragon"]
+            },
+            {
+                name: "Musketeer",
+                type: "Troop",
+                rarity: "rare",
+                img: "img/Musketeer.png",
+                stats: {
+                    attack: 150,
+                    defense: 120,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 900
+                },
+                description: "Don't be fooled by her delicately coiffed hair, the Musketeer is a mean shot with her trusty musket.",
+                abilities: [
+                    "High single-target damage",
+                    "Long range",
+                    "Targets both ground and air"
+                ],
+                characterStats: {
+                    damage: 150,
+                    health: 120,
+                    speed: 60,
+                    range: 90,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 7, damage: 204, health: 1080, upgradeCost: 1000 },
+                    { level: 8, damage: 224, health: 1188, upgradeCost: 2000 },
+                    { level: 9, damage: 247, health: 1307, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Place behind tanks for protection",
+                    "Great for taking out air units",
+                    "Weak to Fireball - space out your troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.1 sec",
+                    special: "Precision Shot"
+                },
+                relatedCards: ["Three Musketeers", "Wizard", "Archers"]
+            },
+            {
+                name: "Three Musketeers",
+                type: "Troop",
+                rarity: "rare",
+                img: "img/Three_Musketeers.png",
+                stats: {
+                    attack: 450,
+                    defense: 360,
+                    cost: 9,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 2700
+                },
+                description: "Trio of powerful, independent markswomen, fighting for justice and honor. Dispatched in a flash, the Three Musketeers are the Musketeer's first and last line of defense.",
+                abilities: [
+                    "Three separate units",
+                    "Massive damage output",
+                    "Can split into multiple lanes"
+                ],
+                characterStats: {
+                    damage: 450,
+                    health: 360,
+                    speed: 60,
+                    range: 90,
+                    costEfficiency: 60,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 7, damage: 612, health: 3240, upgradeCost: 1000 },
+                    { level: 8, damage: 673, health: 3564, upgradeCost: 2000 },
+                    { level: 9, damage: 740, health: 3920, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Split to pressure both lanes",
+                    "Protect from spells with tanks",
+                    "Use Elixir Collector to afford them"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.1 sec",
+                    special: "Split Push"
+                },
+                relatedCards: ["Musketeer", "Elixir Collector", "Battle Ram"]
+            },
+            {
+                name: "Giant Skeleton",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Giant_Skeleton.png",
+                stats: {
+                    attack: 180,
+                    defense: 250,
+                    cost: 6,
+                    speed: "Slow",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 2700
+                },
+                description: "The bigger the skeleton, the bigger the bomb. Carries a bomb that blows up when the Giant Skeleton dies.",
+                abilities: [
+                    "Massive death damage",
+                    "High hitpoints",
+                    "Destroys entire pushes on death"
+                ],
+                characterStats: {
+                    damage: 180,
+                    health: 250,
+                    speed: 40,
+                    range: 25,
+                    costEfficiency: 70,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 6, damage: 234, health: 3105, upgradeCost: 2000 },
+                    { level: 7, damage: 257, health: 3416, upgradeCost: 4000 },
+                    { level: 8, damage: 283, health: 3758, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Use defensively against big pushes",
+                    "Death bomb can take out entire support troops",
+                    "Good counter to beatdown decks"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Death Bomb"
+                },
+                relatedCards: ["Skeleton Army", "Tombstone", "Bomb Tower"]
+            },
+            {
+                name: "Prince",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Prince.png",
+                stats: {
+                    attack: 280,
+                    defense: 170,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1600
+                },
+                description: "Don't let the little pony fool you. Once the Prince gets a running start, you WILL be trampled. Does double damage once he charges.",
+                abilities: [
+                    "Charge attack for double damage",
+                    "High single-target damage",
+                    "Fast when charging"
+                ],
+                characterStats: {
+                    damage: 280,
+                    health: 170,
+                    speed: 75,
+                    range: 30,
+                    costEfficiency: 70,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 6, damage: 364, health: 1840, upgradeCost: 2000 },
+                    { level: 7, damage: 400, health: 2024, upgradeCost: 4000 },
+                    { level: 8, damage: 440, health: 2226, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Let him charge for maximum damage",
+                    "Pair with Dark Prince for dual lane pressure",
+                    "Use against tanks and towers"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Charge Attack"
+                },
+                relatedCards: ["Dark Prince", "Bandit", "Battle Ram"]
+            },
+            {
+                name: "Dark Prince",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Dark_Prince.png",
+                stats: {
+                    attack: 150,
+                    defense: 200,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1600
+                },
+                description: "The Dark Prince deals area damage and charges quickly into the fray, his shield blocks one attack.",
+                abilities: [
+                    "Area damage attacks",
+                    "Shield blocks first attack",
+                    "Charge attack for double damage"
+                ],
+                characterStats: {
+                    damage: 150,
+                    health: 200,
+                    speed: 75,
+                    range: 35,
+                    costEfficiency: 75,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 6, damage: 195, health: 1840, upgradeCost: 2000 },
+                    { level: 7, damage: 215, health: 2024, upgradeCost: 4000 },
+                    { level: 8, damage: 236, health: 2226, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Great against swarm troops",
+                    "Pair with Prince for dual lane pressure",
+                    "Shield makes him survive one big hit"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Shield & Area Damage"
+                },
+                relatedCards: ["Prince", "Valkyrie", "Royal Ghost"]
+            },
+            {
+                name: "Rocket",
+                type: "Spell",
+                rarity: "rare",
+                img: "img/Rocket.png",
+                stats: {
+                    attack: 650,
+                    defense: 0,
+                    cost: 6,
+                    speed: "Instant",
+                    range: "Area",
+                    targets: "Ground & Air",
+                    hitpoints: 0
+                },
+                description: "Deals big damage to a small area. Looks really awesome doing it. Reduced damage to Crown Towers.",
+                abilities: [
+                    "Highest damage spell in game",
+                    "Small radius area damage",
+                    "Knockback effect"
+                ],
+                characterStats: {
+                    damage: 650,
+                    health: 0,
+                    speed: 100,
+                    range: 95,
+                    costEfficiency: 60,
+                    versatility: 70
+                },
+                levelStats: [
+                    { level: 7, damage: 936, health: 0, upgradeCost: 1000 },
+                    { level: 8, damage: 1030, health: 0, upgradeCost: 2000 },
+                    { level: 9, damage: 1133, health: 0, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Use to take out high-value targets",
+                    "Good for spell cycle decks",
+                    "Can be used defensively against big pushes"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Instant",
+                    special: "Knockback"
+                },
+                relatedCards: ["Fireball", "Lightning", "Poison"]
+            },
+            {
+                name: "Tornado",
+                type: "Spell",
+                rarity: "epic",
+                img: "img/Tornado.png",
+                stats: {
+                    attack: 50,
+                    defense: 0,
+                    cost: 3,
+                    speed: "Instant",
+                    range: "Area",
+                    targets: "Ground & Air",
+                    hitpoints: 0
+                },
+                description: "Drags enemy troops to its center, deals damage over time. Does not affect buildings. Doesn't affect buildings.",
+                abilities: [
+                    "Pulls troops to center",
+                    "Damage over time",
+                    "Great for setting up combos"
+                ],
+                characterStats: {
+                    damage: 50,
+                    health: 0,
+                    speed: 100,
+                    range: 90,
+                    costEfficiency: 85,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 6, damage: 65, health: 0, upgradeCost: 2000 },
+                    { level: 7, damage: 72, health: 0, upgradeCost: 4000 },
+                    { level: 8, damage: 79, health: 0, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Pair with splash damage troops",
+                    "Activate king tower with Hog Rider",
+                    "Use to pull troops together for area spells"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Instant",
+                    special: "Pull Effect"
+                },
+                relatedCards: ["Ice Wizard", "Executioner", "Wizard"]
+            },
+            {
+                name: "Executioner",
+                type: "Troop",
+                rarity: "epic",
+                img: "img/Executioner.png",
+                stats: {
+                    attack: 140,
+                    defense: 140,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 1100
+                },
+                description: "He throws his axe like a boomerang, hitting everything on the way out and back. It's a miracle he doesn't lose it.",
+                abilities: [
+                    "Boomerang axe attack",
+                    "Hits troops twice (out and back)",
+                    "Great against swarm troops"
+                ],
+                characterStats: {
+                    damage: 140,
+                    health: 140,
+                    speed: 60,
+                    range: 80,
+                    costEfficiency: 70,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 6, damage: 182, health: 1265, upgradeCost: 2000 },
+                    { level: 7, damage: 200, health: 1392, upgradeCost: 4000 },
+                    { level: 8, damage: 220, health: 1531, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Pair with Tornado for maximum value",
+                    "Great against Minion Horde and swarms",
+                    "Place behind tanks for protection"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "2.4 sec",
+                    special: "Boomerang Attack"
+                },
+                relatedCards: ["Wizard", "Tornado", "Ice Wizard"]
+            },
+            {
+                name: "Barbarians",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Barbarians.png",
+                stats: {
+                    attack: 75,
+                    defense: 150,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 600
+                },
+                description: "A horde of melee attackers with mean mustaches and even meaner dispositions.",
+                abilities: [
+                    "Four separate units",
+                    "High combined DPS",
+                    "Good against tanks"
+                ],
+                characterStats: {
+                    damage: 75,
+                    health: 150,
+                    speed: 65,
+                    range: 20,
+                    costEfficiency: 75,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 159, health: 720, upgradeCost: 5000 },
+                    { level: 10, damage: 175, health: 792, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Great for defending against tanks",
+                    "Weak to area damage spells",
+                    "Can split into multiple lanes"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.4 sec",
+                    special: "Four Units"
+                },
+                relatedCards: ["Barbarian Hut", "Elite Barbarians", "Fireball"]
+            },
+            {
+                name: "Elite Barbarians",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Elite_Barbarians.png",
+                stats: {
+                    attack: 170,
+                    defense: 170,
+                    cost: 6,
+                    speed: "Very Fast",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1100
+                },
+                description: "Spawn a pair of leveled up Barbarians. They're like regular Barbarians, only harder, better, faster, stronger.",
+                abilities: [
+                    "Two fast, powerful units",
+                    "Very fast movement speed",
+                    "High damage output"
+                ],
+                characterStats: {
+                    damage: 170,
+                    health: 170,
+                    speed: 95,
+                    range: 25,
+                    costEfficiency: 70,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 9, damage: 286, health: 1320, upgradeCost: 5000 },
+                    { level: 10, damage: 315, health: 1452, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Use for quick bridge pressure",
+                    "Great for counter-pushing",
+                    "Weak to swarm troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Fast Movement"
+                },
+                relatedCards: ["Barbarians", "Rage", "Freeze"]
+            },
+            {
+                name: "Bats",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Bats.png",
+                stats: {
+                    attack: 40,
+                    defense: 30,
+                    cost: 2,
+                    speed: "Very Fast",
+                    range: "Melee",
+                    targets: "Ground & Air",
+                    hitpoints: 100
+                },
+                description: "Spawns a handful of tiny flying creatures. Think of them as sweet, purple... balls of death!",
+                abilities: [
+                    "Flying swarm unit",
+                    "Very fast movement",
+                    "High combined DPS"
+                ],
+                characterStats: {
+                    damage: 40,
+                    health: 30,
+                    speed: 95,
+                    range: 15,
+                    costEfficiency: 90,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 67, health: 120, upgradeCost: 5000 },
+                    { level: 10, damage: 74, health: 132, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Great against single-target troops",
+                    "Use to cycle your deck quickly",
+                    "Weak to Zap and other small spells"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.3 sec",
+                    special: "Flying Swarm"
+                },
+                relatedCards: ["Minions", "Skeleton Army", "Night Witch"]
+            },
+            {
+                name: "Goblin Barrel",
+                type: "Spell",
+                rarity: "epic",
+                img: "img/Goblin_Barrel.png",
+                stats: {
+                    attack: 200,
+                    defense: 0,
+                    cost: 3,
+                    speed: "Instant",
+                    range: "Anywhere",
+                    targets: "Buildings",
+                    hitpoints: 0
+                },
+                description: "Spawns three Goblins anywhere in the Arena. It's going to be a thrilling ride, boys!",
+                abilities: [
+                    "Can be deployed anywhere",
+                    "Three Goblin spawn",
+                    "Direct tower damage"
+                ],
+                characterStats: {
+                    damage: 200,
+                    health: 0,
+                    speed: 100,
+                    range: 100,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 6, damage: 260, health: 0, upgradeCost: 2000 },
+                    { level: 7, damage: 286, health: 0, upgradeCost: 4000 },
+                    { level: 8, damage: 315, health: 0, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Bait out opponent's spells first",
+                    "Use predictive barrel placements",
+                    "Pair with Miner for tanking"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Instant",
+                    special: "Anywhere Deploy"
+                },
+                relatedCards: ["Miner", "Princess", "The Log"]
+            },
+            {
+                name: "Tower Princess",
+                type: "Tower Troop",
+                rarity: "common",
+                img: "img/Tower-princess.png",
+                stats: {
+                    attack: 75,
+                    defense: 60,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 800
+                },
+                description: "The Tower Princess is a long-range support unit that can target both ground and air units from the safety of your towers. She provides excellent defensive capabilities.",
+                abilities: [
+                    "Long range attack (6.5 tiles)",
+                    "Can target both ground and air units",
+                    "Spawns on your Princess Towers"
+                ],
+                characterStats: {
+                    damage: 75,
+                    health: 60,
+                    speed: 70,
+                    range: 90,
+                    costEfficiency: 85,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 100, health: 900, upgradeCost: 5000 },
+                    { level: 10, damage: 110, health: 990, upgradeCost: 20000 },
+                    { level: 11, damage: 121, health: 1089, upgradeCost: 50000 },
+                    { level: 12, damage: 133, health: 1198, upgradeCost: 100000 },
+                    { level: 13, damage: 146, health: 1318, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Place behind tanks for maximum value",
+                    "Use to defend against air units",
+                    "Excellent for countering swarm troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.2 sec",
+                    special: "Spawn Damage"
+                },
+                relatedCards: ["Archers", "Cannoneer", "Royal Ghost"]
+            },
+            {
+                name: "Cannoneer",
+                type: "Tower Troop",
+                rarity: "epic",
+                img: "img/Cannoneer.png",
+                stats: {
+                    attack: 90,
+                    defense: 85,
+                    cost: 5,
+                    speed: "Slow",
+                    range: "Medium",
+                    targets: "Ground Only",
+                    hitpoints: 1000
+                },
+                description: "The Cannoneer is a powerful defensive unit that deals massive damage to ground troops. His cannonballs can knock back medium-sized units.",
+                abilities: [
+                    "High single-target damage",
+                    "Knockback effect on hit",
+                    "Only targets ground units"
+                ],
+                characterStats: {
+                    damage: 90,
+                    health: 85,
+                    speed: 40,
+                    range: 70,
+                    costEfficiency: 75,
+                    versatility: 60
+                },
+                levelStats: [
+                    { level: 6, damage: 200, health: 1100, upgradeCost: 2000 },
+                    { level: 7, damage: 220, health: 1210, upgradeCost: 4000 },
+                    { level: 8, damage: 242, health: 1331, upgradeCost: 8000 },
+                    { level: 9, damage: 266, health: 1464, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Great against tanks like Giant and Golem",
+                    "Place behind king tower for defense",
+                    "Pair with splash damage troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.8 sec",
+                    special: "Knockback"
+                },
+                relatedCards: ["Tower Princess", "Musketeer", "Wizard"]
+            },
+            {
+                name: "Royale Chef",
+                type: "Support",
+                rarity: "rare",
+                img: "img/Royale_Chef_1.png",
+                stats: {
+                    attack: 65,
+                    defense: 80,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 700
+                },
+                description: "The Royale Chef throws pots of hot soup at enemies, dealing area damage. He can also heal nearby friendly troops with special recipes.",
+                abilities: [
+                    "Splash damage attack",
+                    "Heals nearby friendly troops",
+                    "Throws multiple soup pots"
+                ],
+                characterStats: {
+                    damage: 65,
+                    health: 80,
+                    speed: 60,
+                    range: 65,
+                    costEfficiency: 90,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 7, damage: 110, health: 960, upgradeCost: 1000 },
+                    { level: 8, damage: 121, health: 1056, upgradeCost: 2000 },
+                    { level: 9, damage: 133, health: 1162, upgradeCost: 4000 },
+                    { level: 10, damage: 146, health: 1278, upgradeCost: 8000 }
+                ],
+                strategyTips: [
+                    "Place behind tanks for healing support",
+                    "Use against swarm troops",
+                    "Good value for 3 elixir"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Area Heal"
+                },
+                relatedCards: ["Witch", "Night Witch", "Ice Wizard"]
+            },
+            {
+                name: "Archers",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Archer_Aiming.png",
+                stats: {
+                    attack: 50,
+                    defense: 40,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 300
+                },
+                description: "A pair of Archers that can target both ground and air units. They provide reliable ranged support from a distance.",
+                abilities: [
+                    "Two units for the price of one",
+                    "Target both ground and air",
+                    "Fast attack speed"
+                ],
+                characterStats: {
+                    damage: 50,
+                    health: 40,
+                    speed: 65,
+                    range: 85,
+                    costEfficiency: 85,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 9, damage: 140, health: 360, upgradeCost: 5000 },
+                    { level: 10, damage: 154, health: 396, upgradeCost: 20000 },
+                    { level: 11, damage: 169, health: 436, upgradeCost: 50000 },
+                    { level: 12, damage: 186, health: 480, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Use to defend against air units",
+                    "Place behind tanks for support",
+                    "Good for splitting lane pressure"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.2 sec",
+                    special: "Two Units"
+                },
+                relatedCards: ["Tower Princess", "Magic Archer", "Princess"]
+            },
+            {
+                name: "Skeletons",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Skeletons.png",
+                stats: {
+                    attack: 40,
+                    defense: 30,
+                    cost: 1,
+                    speed: "Very Fast",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 80
+                },
+                description: "A group of weak skeletons that spawn quickly. Useful for distraction and cheap cycle.",
+                abilities: [
+                    "Very cheap elixir cost",
+                    "Distracts enemy troops",
+                    "Quick spawn speed"
+                ],
+                characterStats: {
+                    damage: 40,
+                    health: 30,
+                    speed: 95,
+                    range: 10,
+                    costEfficiency: 100,
+                    versatility: 70
+                },
+                levelStats: [
+                    { level: 9, damage: 67, health: 96, upgradeCost: 5000 },
+                    { level: 10, damage: 74, health: 106, upgradeCost: 20000 },
+                    { level: 11, damage: 81, health: 116, upgradeCost: 50000 }
+                ],
+                strategyTips: [
+                    "Perfect for kiting enemy troops",
+                    "Use to cycle your deck faster",
+                    "Great for distracting single-target attackers"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1 sec",
+                    special: "Swarm"
+                },
+                relatedCards: ["Skeleton Army", "Graveyard", "Tombstone"]
+            },
+            {
+                name: "Knight",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Knight.png",
+                stats: {
+                    attack: 70,
+                    defense: 150,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1200
+                },
+                description: "A sturdy melee fighter — great as mini‑tank or defensive unit.",
+                abilities: [
+                    "Decent survivability",
+                    "Good for defense or support pushes",
+                    "Solid melee damage"
+                ],
+                characterStats: {
+                    damage: 70,
+                    health: 150,
+                    speed: 60,
+                    range: 20,
+                    costEfficiency: 90,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 159, health: 1440, upgradeCost: 5000 },
+                    { level: 10, damage: 175, health: 1584, upgradeCost: 20000 },
+                    { level: 11, damage: 192, health: 1742, upgradeCost: 50000 }
+                ],
+                strategyTips: [
+                    "Excellent mini-tank for support troops",
+                    "Good for defending against single-target units",
+                    "Versatile in both offense and defense"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.2 sec",
+                    special: "Balanced"
+                },
+                relatedCards: ["Valkyrie", "Prince", "Mega Knight"]
+            },
+            {
+                name: "Ice Spirit",
+                type: "Troop / Support",
+                rarity: "common",
+                img: "img/Ice_Spirit.png",
+                stats: {
+                    attack: 30,
+                    defense: 20,
+                    cost: 1,
+                    speed: "Very Fast",
+                    range: "Melee",
+                    targets: "Ground & Air",
+                    hitpoints: 100
+                },
+                description: "Freezes and damages nearby enemies when deployed — great for stalling or support.",
+                abilities: [
+                    "Freezes enemy troops briefly",
+                    "Cheap elixir cost",
+                    "Quick deployment"
+                ],
+                characterStats: {
+                    damage: 30,
+                    health: 20,
+                    speed: 95,
+                    range: 15,
+                    costEfficiency: 100,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 9, damage: 43, health: 120, upgradeCost: 5000 },
+                    { level: 10, damage: 47, health: 132, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Use to reset Inferno Dragon/Tower",
+                    "Great for stopping charging units",
+                    "Perfect for cycling your deck"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "Instant",
+                    special: "Freeze"
+                },
+                relatedCards: ["Ice Wizard", "Ice Golem", "Freeze Spell"]
+            },
+            {
+                name: "Goblin Gang",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Goblin_Gang.png",
+                stats: {
+                    attack: 60,
+                    defense: 50,
+                    cost: 3,
+                    speed: "Fast",
+                    range: "Mixed",
+                    targets: "Ground & Air",
+                    hitpoints: 200
+                },
+                description: "Spawns a mix of melee Goblins and Spear Goblins — versatile swarm unit.",
+                abilities: [
+                    "Ground and air coverage",
+                    "Swarm potential",
+                    "Cost-effective defense/offense"
+                ],
+                characterStats: {
+                    damage: 60,
+                    health: 50,
+                    speed: 80,
+                    range: 40,
+                    costEfficiency: 85,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 9, damage: 127, health: 240, upgradeCost: 5000 },
+                    { level: 10, damage: 140, health: 264, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Great for defending against single-target units",
+                    "Can split push both lanes",
+                    "Effective against ground tanks"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.1 sec",
+                    special: "Mixed Unit"
+                },
+                relatedCards: ["Goblins", "Spear Goblins", "Skeleton Army"]
+            },
+            {
+                name: "Zap",
+                type: "Spell",
+                rarity: "common",
+                img: "img/Zap.png",
+                stats: {
+                    attack: 100,
+                    defense: 0,
+                    cost: 2,
+                    speed: "Instant",
+                    range: "Area",
+                    targets: "Ground & Air",
+                    hitpoints: 0
+                },
+                description: "Deals damage and briefly stuns enemy troops and buildings — great for clearing swarms or resetting threats.",
+                abilities: [
+                    "Instant damage + stun",
+                    "Clears low-health swarms",
+                    "Resets charging / special attackers"
+                ],
+                characterStats: {
+                    damage: 100,
+                    health: 0,
+                    speed: 100,
+                    range: 95,
+                    costEfficiency: 90,
+                    versatility: 95
+                },
+                levelStats: [
+                    { level: 9, damage: 159, health: 0, upgradeCost: 5000 },
+                    { level: 10, damage: 175, health: 0, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Use to reset Inferno Dragon/Tower",
+                    "Perfect for clearing Skeleton Army",
+                    "Great in cycle decks"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Instant",
+                    special: "Stun"
+                },
+                relatedCards: ["The Log", "Snowball", "Electro Wizard"]
+            },
+            {
+                name: "Arrows",
+                type: "Spell",
+                rarity: "common",
+                img: "img/Arrows.png",
+                stats: {
+                    attack: 80,
+                    defense: 0,
+                    cost: 3,
+                    speed: "Instant",
+                    range: "Area",
+                    targets: "Ground & Air",
+                    hitpoints: 0
+                },
+                description: "Shoots a volley of arrows that damage all ground & air units in a wide area — ideal against swarms.",
+                abilities: [
+                    "Area damage (ground & air)",
+                    "Good for swarm control",
+                    "Covers large radius"
+                ],
+                characterStats: {
+                    damage: 80,
+                    health: 0,
+                    speed: 100,
+                    range: 90,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 229, health: 0, upgradeCost: 5000 },
+                    { level: 10, damage: 252, health: 0, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Counters Minion Horde perfectly",
+                    "Good against Goblin Barrel",
+                    "Larger radius than other spells"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Instant",
+                    special: "Large Radius"
+                },
+                relatedCards: ["Fireball", "Poison", "Rocket"]
+            },
+            {
+                name: "Hog Rider",
+                type: "Troop / Win‑Condition",
+                rarity: "rare",
+                img: "img/Hog_Rider.png",
+                stats: {
+                    attack: 110,
+                    defense: 90,
+                    cost: 4,
+                    speed: "Fast",
+                    range: "Melee",
+                    targets: "Buildings",
+                    hitpoints: 1000
+                },
+                description: "Charges directly toward enemy towers — a classic win‑condition unit.",
+                abilities: [
+                    "Targets buildings",
+                    "High speed charge",
+                    "Tower pressure & chip damage"
+                ],
+                characterStats: {
+                    damage: 110,
+                    health: 90,
+                    speed: 85,
+                    range: 10,
+                    costEfficiency: 80,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 7, damage: 198, health: 1080, upgradeCost: 1000 },
+                    { level: 8, damage: 218, health: 1188, upgradeCost: 2000 },
+                    { level: 9, damage: 240, health: 1307, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Pair with spells for maximum damage",
+                    "Use cycle cards to spam Hog",
+                    "Great for quick tower damage"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Building Target"
+                },
+                relatedCards: ["Miner", "Ram Rider", "Battle Ram"]
+            },
+            {
+                name: "Fireball",
+                type: "Spell",
+                rarity: "rare",
+                img: "img/Fireball.png",
+                stats: {
+                    attack: 120,
+                    defense: 0,
+                    cost: 4,
+                    speed: "Instant",
+                    range: "Area",
+                    targets: "Ground & Air",
+                    hitpoints: 0
+                },
+                description: "Deals heavy area damage — useful against medium‑health troops and tower chip damage.",
+                abilities: [
+                    "Splash area damage",
+                    "Takes out medium-health troops",
+                    "Tower chip potential"
+                ],
+                characterStats: {
+                    damage: 120,
+                    health: 0,
+                    speed: 100,
+                    range: 85,
+                    costEfficiency: 75,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 7, damage: 432, health: 0, upgradeCost: 1000 },
+                    { level: 8, damage: 475, health: 0, upgradeCost: 2000 },
+                    { level: 9, damage: 523, health: 0, upgradeCost: 4000 }
+                ],
+                strategyTips: [
+                    "Great against Wizard, Musketeer, Witch",
+                    "Can be used for tower chip damage",
+                    "Pair with other spells for spell cycle decks"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Instant",
+                    special: "Knockback"
+                },
+                relatedCards: ["Poison", "Rocket", "Lightning"]
+            },
+            {
+                name: "Minions",
+                type: "Troop",
+                rarity: "common",
+                img: "img/Minions.png",
+                stats: {
+                    attack: 50,
+                    defense: 40,
+                    cost: 3,
+                    speed: "Fast",
+                    range: "Melee",
+                    targets: "Ground & Air",
+                    hitpoints: 150
+                },
+                description: "A trio of flying units — good for air support and defense against ground threats.",
+                abilities: [
+                    "Air unit — avoids ground-only attackers",
+                    "Group damage output",
+                    "Versatile offense or defense"
+                ],
+                characterStats: {
+                    damage: 50,
+                    health: 40,
+                    speed: 75,
+                    range: 15,
+                    costEfficiency: 85,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 127, health: 180, upgradeCost: 5000 },
+                    { level: 10, damage: 140, health: 198, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Great against ground-only tanks",
+                    "Use to defend against Balloon",
+                    "Can be zapped easily - be careful"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1 sec",
+                    special: "Flying"
+                },
+                relatedCards: ["Minion Horde", "Bats", "Mega Minion"]
+            },
+            {
+                name: "Cannon",
+                type: "Building",
+                rarity: "common",
+                img: "img/Cannon.png",
+                stats: {
+                    attack: 90,
+                    defense: 200,
+                    cost: 3,
+                    speed: "Fixed",
+                    range: "Medium",
+                    targets: "Ground Only",
+                    hitpoints: 1200
+                },
+                description: "Defensive building that targets ground troops — good cheap defense against tanks and pushes.",
+                abilities: [
+                    "Stationary defense",
+                    "Good against tanks",
+                    "Cost-effective building"
+                ],
+                characterStats: {
+                    damage: 90,
+                    health: 200,
+                    speed: 0,
+                    range: 70,
+                    costEfficiency: 85,
+                    versatility: 60
+                },
+                levelStats: [
+                    { level: 9, damage: 183, health: 1440, upgradeCost: 5000 },
+                    { level: 10, damage: 201, health: 1584, upgradeCost: 20000 }
+                ],
+                strategyTips: [
+                    "Great against Hog Rider",
+                    "Place in the middle to pull troops",
+                    "Cheap building for cycle decks"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "0.8 sec",
+                    special: "Building"
+                },
+                relatedCards: ["Tesla", "Inferno Tower", "Bomb Tower"]
+            },
+            {
+                name: "Golden Knight",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Golden_Knight_card_render.png",
+                stats: {
+                    attack: 180,
+                    defense: 150,
+                    cost: 7,
+                    speed: "Fast",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 2000
+                },
+                description: "The Golden Knight charges through enemies, dealing damage to all units in his path. His shield blocks the first attack he receives.",
+                abilities: [
+                    "Charge attack through multiple enemies",
+                    "Shield that blocks first attack",
+                    "Ability to dash to distant targets"
+                ],
+                characterStats: {
+                    damage: 180,
+                    health: 150,
+                    speed: 85,
+                    range: 40,
+                    costEfficiency: 70,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 11, damage: 350, health: 2300, upgradeCost: 100000 },
+                    { level: 12, damage: 385, health: 2530, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Use ability to clear swarms",
+                    "Great for counter-pushing",
+                    "Pair with healers for maximum value"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.4 sec",
+                    special: "Dash Ability"
+                },
+                relatedCards: ["Knight", "Mega Knight", "Bandit"]
+            },
+            {
+                name: "Archer Queen",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Archer_Queen.png",
+                stats: {
+                    attack: 200,
+                    defense: 120,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 1400
+                },
+                description: "A deadly ranged Champion who excels at precision attacks. Her Cloaking Cape ability grants brief invisibility and a huge boost to attack speed.",
+                abilities: [
+                    "Cloaking Cape — becomes invisible and attacks faster for short time",
+                    "Targets air and ground",
+                    "Strong ranged burst damage"
+                ],
+                characterStats: {
+                    damage: 200,
+                    health: 120,
+                    speed: 65,
+                    range: 95,
+                    costEfficiency: 75,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 11, damage: 300, health: 1680, upgradeCost: 100000 },
+                    { level: 12, damage: 330, health: 1848, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Use ability when targeted by tower",
+                    "Great for taking out backline support",
+                    "Place behind tanks for protection"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.1 sec",
+                    special: "Invisibility"
+                },
+                relatedCards: ["Archers", "Princess", "Magic Archer"]
+            },
+            {
+                name: "Skeleton King",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Skeleton_King.png",
+                stats: {
+                    attack: 140,
+                    defense: 220,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 2500
+                },
+                description: "A tanky champion who gathers souls of fallen troops. His Soul Summoning ability raises skeletons around him, flooding the battlefield.",
+                abilities: [
+                    "Soul Summoning — summons skeletons based on fallen troops",
+                    "Good for swarm pressure / distraction",
+                    "High survivability"
+                ],
+                characterStats: {
+                    damage: 140,
+                    health: 220,
+                    speed: 60,
+                    range: 25,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 11, damage: 260, health: 2860, upgradeCost: 100000 },
+                    { level: 12, damage: 286, health: 3146, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Place in heavy combat areas to gather souls",
+                    "Great for pushing with swarm support",
+                    "Use ability when surrounded by enemies"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Soul Summon"
+                },
+                relatedCards: ["Skeleton Army", "Graveyard", "Night Witch"]
+            },
+            {
+                name: "Mighty Miner",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Mighty_Miner.png",
+                stats: {
+                    attack: 160,
+                    defense: 130,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1800
+                },
+                description: "A versatile Champion that tunnels underground and emerges elsewhere — useful for surprise attacks and lane switching. His ability 'Explosive Escape' leaves a bomb behind.",
+                abilities: [
+                    "Explosive Escape — burrows and leaves bomb at origin",
+                    "Surprise building / tower attacks",
+                    "Lane‑switching and tactical flexibility"
+                ],
+                characterStats: {
+                    damage: 160,
+                    health: 130,
+                    speed: 70,
+                    range: 30,
+                    costEfficiency: 75,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 11, damage: 310, health: 2340, upgradeCost: 100000 },
+                    { level: 12, damage: 341, health: 2574, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Use ability to avoid spells",
+                    "Great for surprise tower attacks",
+                    "Can switch lanes to confuse opponent"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.3 sec",
+                    special: "Burrow"
+                },
+                relatedCards: ["Miner", "Wall Breakers", "Hog Rider"]
+            },
+            {
+                name: "Monk",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Monk.png",
+                stats: {
+                    attack: 150,
+                    defense: 180,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 2200
+                },
+                description: "A balanced Champion with both offense and defense potential. Works well in ground‑based decks and within supportive pushes.",
+                abilities: [
+                    "Ground troop — strong melee attacks",
+                    "Good survivability and versatility",
+                    "Pairs well with support / swarm cards"
+                ],
+                characterStats: {
+                    damage: 150,
+                    health: 180,
+                    speed: 65,
+                    range: 35,
+                    costEfficiency: 70,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 11, damage: 280, health: 2640, upgradeCost: 100000 },
+                    { level: 12, damage: 308, health: 2904, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Good as a mini-tank for support troops",
+                    "Use in bridge spam decks",
+                    "Pairs well with spells for control"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.4 sec",
+                    special: "Meditation"
+                },
+                relatedCards: ["Knight", "Valkyrie", "Dark Prince"]
+            },
+            {
+                name: "Little Prince",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Little_Prince.png",
+                stats: {
+                    attack: 170,
+                    defense: 140,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 1600
+                },
+                description: "A newer Champion card — agile and quick. Offers good value‑cost ratio: decent damage and speed with combined flexibility.",
+                abilities: [
+                    "Cost‑efficient trooper for fast pushes",
+                    "Balanced offense/defense",
+                    "Can support building rushes or ground attacks"
+                ],
+                characterStats: {
+                    damage: 170,
+                    health: 140,
+                    speed: 70,
+                    range: 60,
+                    costEfficiency: 90,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 11, damage: 330, health: 2184, upgradeCost: 100000 },
+                    { level: 12, damage: 363, health: 2402, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Great for quick cycle decks",
+                    "Use as a secondary win condition",
+                    "Pairs well with tanks"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.2 sec",
+                    special: "Royal Shield"
+                },
+                relatedCards: ["Prince", "Dark Prince", "Bandit"]
+            },
+            {
+                name: "Goblinstein",
+                type: "Champion",
+                rarity: "champion",
+                img: "img/Goblinstein.png",
+                stats: {
+                    attack: 180,
+                    defense: 160,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 2000
+                },
+                description: "Champion with a unique theme — uses electricity to damage enemies. His special ability hits multiple enemies around him, good for crowd control and surprise attacks.",
+                abilities: [
+                    "Lightning Link — electrifies link, damaging nearby enemies",
+                    "Effective against grouped troops",
+                    "Great for defense or counter‑push"
+                ],
+                characterStats: {
+                    damage: 180,
+                    health: 160,
+                    speed: 65,
+                    range: 40,
+                    costEfficiency: 70,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 11, damage: 340, health: 2400, upgradeCost: 100000 },
+                    { level: 12, damage: 374, health: 2640, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Use against swarm troops",
+                    "Great for counter-pushing",
+                    "Pair with tornado for maximum effect"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Chain Lightning"
+                },
+                relatedCards: ["Electro Wizard", "Electro Dragon", "Zap"]
+            },
+            {
+                name: "Dagger Duchess",
+                type: "Tower Troop",
+                rarity: "legendary",
+                img: "img/Dagger_Duchess.png",
+                stats: {
+                    attack: 120,
+                    defense: 70,
+                    cost: 6,
+                    speed: "Fast",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 900
+                },
+                description: "The Dagger Duchess is a swift assassin who throws poisoned daggers at her enemies. Her attacks apply a damage-over-time poison effect.",
+                abilities: [
+                    "Applies poison effect (3 seconds)",
+                    "Very fast movement speed",
+                    "Throws two daggers at once"
+                ],
+                characterStats: {
+                    damage: 120,
+                    health: 70,
+                    speed: 90,
+                    range: 60,
+                    costEfficiency: 65,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 220, health: 1100, upgradeCost: 50000 },
+                    { level: 10, damage: 242, health: 1210, upgradeCost: 100000 },
+                    { level: 11, damage: 266, health: 1331, upgradeCost: 150000 }
+                ],
+                strategyTips: [
+                    "Use to snipe backline support troops",
+                    "Poison effect is great against healers",
+                    "Fast movement allows quick lane switching"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "0.8 sec",
+                    special: "Poison Effect"
+                },
+                relatedCards: ["Princess", "Magic Archer", "Bandit"]
+            },
+            {
+                name: "Ice Wizard",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Ice_Wizard_info.png",
+                stats: {
+                    attack: 70,
+                    defense: 60,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Long",
+                    targets: "Ground & Air",
+                    hitpoints: 700
+                },
+                description: "The Ice Wizard slows down enemies with his frosty attacks. He's excellent for crowd control and defending against swarms.",
+                abilities: [
+                    "Slows enemy movement and attack speed",
+                    "Can hit multiple targets",
+                    "Freezes units after consecutive hits"
+                ],
+                characterStats: {
+                    damage: 70,
+                    health: 60,
+                    speed: 60,
+                    range: 85,
+                    costEfficiency: 90,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 119, health: 840, upgradeCost: 50000 },
+                    { level: 10, damage: 131, health: 924, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great for defending against beatdown pushes",
+                    "Pair with tornado for maximum control",
+                    "Excellent against fast-moving troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Slow Effect"
+                },
+                relatedCards: ["Wizard", "Electro Wizard", "Royal Ghost"]
+            },
+            {
+                name: "Princess",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Princess.png",
+                stats: {
+                    attack: 140,
+                    defense: 60,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Very Long",
+                    targets: "Ground & Air",
+                    hitpoints: 500
+                },
+                description: "Long-range archer capable of hitting enemies from a safe distance. Great for chip damage and lane control.",
+                abilities: [
+                    "Extreme long range",
+                    "Strong chip damage",
+                    "Must be answered immediately"
+                ],
+                characterStats: {
+                    damage: 140,
+                    health: 60,
+                    speed: 65,
+                    range: 100,
+                    costEfficiency: 85,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 240, health: 600, upgradeCost: 50000 },
+                    { level: 10, damage: 264, health: 660, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Place at the bridge for chip damage",
+                    "Great for baiting out opponent's spells",
+                    "Use to defend from afar"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "3 sec",
+                    special: "Splash Damage"
+                },
+                relatedCards: ["Archers", "Magic Archer", "Firecracker"]
+            },
+            {
+                name: "Lava Hound",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Lava_Hound.png",
+                stats: {
+                    attack: 40,
+                    defense: 250,
+                    cost: 7,
+                    speed: "Slow",
+                    range: "Melee",
+                    targets: "Ground & Air",
+                    hitpoints: 3000
+                },
+                description: "A flying tank that splits into Lava Pups when destroyed. Core card in air decks.",
+                abilities: [
+                    "High HP flyer",
+                    "Spawns Lava Pups",
+                    "Perfect for air pushes"
+                ],
+                characterStats: {
+                    damage: 40,
+                    health: 250,
+                    speed: 40,
+                    range: 30,
+                    costEfficiency: 65,
+                    versatility: 70
+                },
+                levelStats: [
+                    { level: 9, damage: 68, health: 3600, upgradeCost: 50000 },
+                    { level: 10, damage: 75, health: 3960, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Pair with Balloon for deadly combo",
+                    "Support with spells to clear defenses",
+                    "Use in the back to build big push"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.3 sec",
+                    special: "Death Spawn"
+                },
+                relatedCards: ["Balloon", "Baby Dragon", "Inferno Dragon"]
+            },
+            {
+                name: "Miner",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Miner.png",
+                stats: {
+                    attack: 160,
+                    defense: 90,
+                    cost: 3,
+                    speed: "Fast",
+                    range: "Melee",
+                    targets: "Any",
+                    hitpoints: 1200
+                },
+                description: "Digs underground to appear anywhere in the arena. Excellent for sniping backline troops and chip damage.",
+                abilities: [
+                    "Can appear anywhere",
+                    "Great chip damage",
+                    "Targets backline safely"
+                ],
+                characterStats: {
+                    damage: 160,
+                    health: 90,
+                    speed: 85,
+                    range: 20,
+                    costEfficiency: 90,
+                    versatility: 95
+                },
+                levelStats: [
+                    { level: 9, damage: 274, health: 1080, upgradeCost: 50000 },
+                    { level: 10, damage: 301, health: 1188, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Use to tank for swarm troops",
+                    "Great for sniping Princess/Musketeer",
+                    "Versatile in both offense and defense"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.2 sec",
+                    special: "Deploy Anywhere"
+                },
+                relatedCards: ["Wall Breakers", "Skeleton Barrel", "Goblin Barrel"]
+            },
+            {
+                name: "Sparky",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Sparky.png",
+                stats: {
+                    attack: 1300,
+                    defense: 200,
+                    cost: 6,
+                    speed: "Slow",
+                    range: "Medium",
+                    targets: "Ground Only",
+                    hitpoints: 1200
+                },
+                description: "A devastating electric cannon that deals massive area damage after charging.",
+                abilities: [
+                    "Massive burst damage",
+                    "Destroys tanks instantly",
+                    "Weak to reset effects"
+                ],
+                characterStats: {
+                    damage: 1300,
+                    health: 200,
+                    speed: 35,
+                    range: 70,
+                    costEfficiency: 60,
+                    versatility: 50
+                },
+                levelStats: [
+                    { level: 9, damage: 1300, health: 1440, upgradeCost: 50000 },
+                    { level: 10, damage: 1430, health: 1584, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Protect with tanks",
+                    "Bait out opponent's reset cards",
+                    "Use against heavy ground pushes"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "5 sec",
+                    special: "Area Burst"
+                },
+                relatedCards: ["Giant", "Golem", "Electro Wizard"]
+            },
+            {
+                name: "The Log",
+                type: "Spell",
+                rarity: "legendary",
+                img: "img/The_Log.png",
+                stats: {
+                    attack: 200,
+                    defense: 0,
+                    cost: 2,
+                    speed: "Rolling",
+                    range: "Line",
+                    targets: "Ground Only",
+                    hitpoints: 0
+                },
+                description: "Rolls through enemies, knocking them back and damaging ground units. Great for cycle decks.",
+                abilities: [
+                    "Knockback effect",
+                    "Cheap spell cycling",
+                    "Removes swarms"
+                ],
+                characterStats: {
+                    damage: 200,
+                    health: 0,
+                    speed: 90,
+                    range: 85,
+                    costEfficiency: 95,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 240, health: 0, upgradeCost: 50000 },
+                    { level: 10, damage: 264, health: 0, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Perfect against Goblin Barrel",
+                    "Great for pushing troops back",
+                    "Excellent in cycle decks"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Rolling",
+                    special: "Knockback"
+                },
+                relatedCards: ["Zap", "Snowball", "Barbarian Barrel"]
+            },
+            {
+                name: "Lumberjack",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Lumberjack.png",
+                stats: {
+                    attack: 250,
+                    defense: 150,
+                    cost: 4,
+                    speed: "Very Fast",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1300
+                },
+                description: "A fast fighter who drops a Rage spell when defeated.",
+                abilities: [
+                    "Drops Rage on death",
+                    "Fast movement",
+                    "High DPS"
+                ],
+                characterStats: {
+                    damage: 250,
+                    health: 150,
+                    speed: 95,
+                    range: 25,
+                    costEfficiency: 80,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 9, damage: 330, health: 1560, upgradeCost: 50000 },
+                    { level: 10, damage: 363, health: 1716, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great for bridge spam decks",
+                    "Use behind tanks for support",
+                    "Death rage can turn the tide"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "0.7 sec",
+                    special: "Rage Drop"
+                },
+                relatedCards: ["Miner", "Bandit", "Royal Ghost"]
+            },
+            {
+                name: "Graveyard",
+                type: "Spell",
+                rarity: "legendary",
+                img: "img/Graveyard.png",
+                stats: {
+                    attack: 0,
+                    defense: 0,
+                    cost: 5,
+                    speed: "Instant",
+                    range: "Area",
+                    targets: "Ground Only",
+                    hitpoints: 0
+                },
+                description: "Spawns waves of Skeletons randomly around the enemy tower.",
+                abilities: [
+                    "Random skeleton spawn",
+                    "Great with tank units",
+                    "Hard to counter perfectly"
+                ],
+                characterStats: {
+                    damage: 0,
+                    health: 0,
+                    speed: 100,
+                    range: 90,
+                    costEfficiency: 70,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 9, skeletons: 17, upgradeCost: 50000 },
+                    { level: 10, skeletons: 19, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Pair with tank like Giant or Golem",
+                    "Use when opponent has no splash",
+                    "Can be used defensively"
+                ],
+                quickStats: {
+                    deployTime: "Instant",
+                    attackSpeed: "Spawn over 10 sec",
+                    special: "Skeleton Spawn"
+                },
+                relatedCards: ["Poison", "Freeze", "Skeleton Army"]
+            },
+            {
+                name: "Inferno Dragon",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Inferno_Dragon.png",
+                stats: {
+                    attack: 400,
+                    defense: 130,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 1100
+                },
+                description: "Locks onto enemies and ramps up damage over time.",
+                abilities: [
+                    "Ramp-up damage",
+                    "Melts tanks",
+                    "Can be reset by stun"
+                ],
+                characterStats: {
+                    damage: 400,
+                    health: 130,
+                    speed: 60,
+                    range: 65,
+                    costEfficiency: 75,
+                    versatility: 70
+                },
+                levelStats: [
+                    { level: 9, damage: 800, health: 1320, upgradeCost: 50000 },
+                    { level: 10, damage: 880, health: 1452, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great against tanks",
+                    "Protect from reset cards",
+                    "Use in air-focused decks"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "0.4 sec",
+                    special: "Ramping Damage"
+                },
+                relatedCards: ["Inferno Tower", "Mega Minion", "Baby Dragon"]
+            },
+            {
+                name: "Bandit",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Bandit.png",
+                stats: {
+                    attack: 180,
+                    defense: 110,
+                    cost: 3,
+                    speed: "Fast",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1000
+                },
+                description: "Dashes into enemies, dealing extra damage and becoming untouchable during the dash.",
+                abilities: [
+                    "Dash attack",
+                    "Invincible while dashing",
+                    "Strong vs squishy troops"
+                ],
+                characterStats: {
+                    damage: 180,
+                    health: 110,
+                    speed: 85,
+                    range: 30,
+                    costEfficiency: 85,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 220, health: 1320, upgradeCost: 50000 },
+                    { level: 10, damage: 242, health: 1452, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great in bridge spam decks",
+                    "Dash can avoid damage",
+                    "Use to snipe backline troops"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1 sec",
+                    special: "Dash"
+                },
+                relatedCards: ["Royal Ghost", "Lumberjack", "Dark Prince"]
+            },
+            {
+                name: "Royal Ghost",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Royal_Ghost.png",
+                stats: {
+                    attack: 220,
+                    defense: 150,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1400
+                },
+                description: "Invisible until he attacks. Good for surprise hits and defending.",
+                abilities: [
+                    "Turns invisible",
+                    "High splash damage",
+                    "Strong on defense"
+                ],
+                characterStats: {
+                    damage: 220,
+                    health: 150,
+                    speed: 70,
+                    range: 35,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 264, health: 1680, upgradeCost: 50000 },
+                    { level: 10, damage: 290, health: 1848, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great for surprise attacks",
+                    "Invisibility helps avoid spells",
+                    "Splash damage good against swarms"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.8 sec",
+                    special: "Invisibility"
+                },
+                relatedCards: ["Bandit", "Lumberjack", "Valkyrie"]
+            },
+            {
+                name: "Night Witch",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Night_Witch.png",
+                stats: {
+                    attack: 210,
+                    defense: 140,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1500
+                },
+                description: "Melee attacker that constantly spawns Bats.",
+                abilities: [
+                    "Spawns Bats",
+                    "Good DPS",
+                    "Synergy with tanks"
+                ],
+                characterStats: {
+                    damage: 210,
+                    health: 140,
+                    speed: 65,
+                    range: 30,
+                    costEfficiency: 75,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 252, health: 1800, upgradeCost: 50000 },
+                    { level: 10, damage: 277, health: 1980, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great behind tanks",
+                    "Death spawns more bats",
+                    "Strong in Golem decks"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Bat Spawn"
+                },
+                relatedCards: ["Witch", "Golem", "Lava Hound"]
+            },
+            {
+                name: "Mega Knight",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Mega_Knight_4.png",
+                stats: {
+                    attack: 150,
+                    defense: 180,
+                    cost: 7,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 3300
+                },
+                description: "The Mega Knight leaps into battle, dealing area damage on impact. He's a tanky unit that excels at taking out groups of enemies.",
+                abilities: [
+                    "Leap attack with spawn damage",
+                    "Splash damage on normal attacks",
+                    "High hitpoints for survivability"
+                ],
+                characterStats: {
+                    damage: 150,
+                    health: 180,
+                    speed: 60,
+                    range: 40,
+                    costEfficiency: 65,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 180, health: 3960, upgradeCost: 50000 },
+                    { level: 10, damage: 198, health: 4356, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great for counter-pushing",
+                    "Leap damage destroys swarms",
+                    "Use against bridge spam"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.8 sec",
+                    special: "Jump Attack"
+                },
+                relatedCards: ["P.E.K.K.A", "Giant Skeleton", "Royal Delivery"]
+            },
+            {
+                name: "Ram Rider",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Ram_Rider.png",
+                stats: {
+                    attack: 240,
+                    defense: 200,
+                    cost: 5,
+                    speed: "Medium",
+                    range: "Melee",
+                    targets: "Ground Only",
+                    hitpoints: 1800
+                },
+                description: "Combines charge attack with powerful snaring ability.",
+                abilities: [
+                    "Snare effect",
+                    "Strong tower pressure",
+                    "Good dual-lane threat"
+                ],
+                characterStats: {
+                    damage: 240,
+                    health: 200,
+                    speed: 70,
+                    range: 35,
+                    costEfficiency: 70,
+                    versatility: 75
+                },
+                levelStats: [
+                    { level: 9, damage: 288, health: 2400, upgradeCost: 50000 },
+                    { level: 10, damage: 317, health: 2640, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great for split lane pressure",
+                    "Snare stops charging units",
+                    "Pair with spells for defense"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.5 sec",
+                    special: "Snare"
+                },
+                relatedCards: ["Battle Ram", "Hog Rider", "Royal Hogs"]
+            },
+            {
+                name: "Magic Archer",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Magic_Archer.png",
+                stats: {
+                    attack: 120,
+                    defense: 80,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Very Long",
+                    targets: "Ground & Air",
+                    hitpoints: 700
+                },
+                description: "Shoots arrows that pierce through multiple targets in a line.",
+                abilities: [
+                    "Line piercing shots",
+                    "Works well behind tanks",
+                    "Can chip tower from far"
+                ],
+                characterStats: {
+                    damage: 120,
+                    health: 80,
+                    speed: 65,
+                    range: 100,
+                    costEfficiency: 75,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 144, health: 840, upgradeCost: 50000 },
+                    { level: 10, damage: 158, health: 924, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great for hitting tower behind troops",
+                    "Position carefully for maximum value",
+                    "Use to defend from distance"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.1 sec",
+                    special: "Piercing Shot"
+                },
+                relatedCards: ["Princess", "Firecracker", "Wizard"]
+            },
+            {
+                name: "Fisherman",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Fisherman.png",
+                stats: {
+                    attack: 180,
+                    defense: 200,
+                    cost: 3,
+                    speed: "Medium",
+                    range: "Medium",
+                    targets: "Ground Only",
+                    hitpoints: 1500
+                },
+                description: "Pulls enemies toward him with a hook while tanking hits.",
+                abilities: [
+                    "Hook pull",
+                    "Strong control ability",
+                    "Good against tanks"
+                ],
+                characterStats: {
+                    damage: 180,
+                    health: 200,
+                    speed: 60,
+                    range: 70,
+                    costEfficiency: 80,
+                    versatility: 85
+                },
+                levelStats: [
+                    { level: 9, damage: 216, health: 1800, upgradeCost: 50000 },
+                    { level: 10, damage: 238, health: 1980, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Pull tanks to king tower",
+                    "Great for activating king tower",
+                    "Use to disrupt enemy pushes"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "2.5 sec",
+                    special: "Hook Pull"
+                },
+                relatedCards: ["Tornado", "Ice Golem", "Knight"]
+            },
+            {
+                name: "Mother Witch",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Mother_Witch.png",
+                stats: {
+                    attack: 130,
+                    defense: 100,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 900
+                },
+                description: "Curses enemy units, transforming them into Cursed Hogs.",
+                abilities: [
+                    "Creates Cursed Hogs",
+                    "Counter to swarm units",
+                    "Strong with tanky decks"
+                ],
+                characterStats: {
+                    damage: 130,
+                    health: 100,
+                    speed: 65,
+                    range: 65,
+                    costEfficiency: 70,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 156, health: 1080, upgradeCost: 50000 },
+                    { level: 10, damage: 172, health: 1188, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great against swarm decks",
+                    "Place behind tanks",
+                    "Transform enemy swarms into hogs"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.1 sec",
+                    special: "Curse"
+                },
+                relatedCards: ["Witch", "Night Witch", "Skeleton Army"]
+            },
+            {
+                name: "Electro Wizard",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Electro_Wizard.png",
+                stats: {
+                    attack: 100,
+                    defense: 120,
+                    cost: 4,
+                    speed: "Medium",
+                    range: "Medium",
+                    targets: "Ground & Air",
+                    hitpoints: 900
+                },
+                description: "Stuns enemies with every attack and with his spawn zap.",
+                abilities: [
+                    "Spawn Zap",
+                    "Stun every hit",
+                    "Resets Inferno units"
+                ],
+                characterStats: {
+                    damage: 100,
+                    health: 120,
+                    speed: 65,
+                    range: 65,
+                    costEfficiency: 75,
+                    versatility: 90
+                },
+                levelStats: [
+                    { level: 9, damage: 120, health: 1080, upgradeCost: 50000 },
+                    { level: 10, damage: 132, health: 1188, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Great against Sparky and Inferno",
+                    "Spawn zap can clear small swarms",
+                    "Use to reset charging units"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.7 sec",
+                    special: "Stun"
+                },
+                relatedCards: ["Zap", "Ice Wizard", "Wizard"]
+            },
+            {
+                name: "Phoenix",
+                type: "Troop",
+                rarity: "legendary",
+                img: "img/Phoenix.png",
+                stats: {
+                    attack: 180,
+                    defense: 180,
+                    cost: 4,
+                    speed: "Fast",
+                    range: "Melee",
+                    targets: "Ground & Air",
+                    hitpoints: 1600
+                },
+                description: "A fiery bird that resurrects from an egg if protected.",
+                abilities: [
+                    "Resurrection ability",
+                    "High damage",
+                    "Strong in air decks"
+                ],
+                characterStats: {
+                    damage: 180,
+                    health: 180,
+                    speed: 80,
+                    range: 30,
+                    costEfficiency: 75,
+                    versatility: 80
+                },
+                levelStats: [
+                    { level: 9, damage: 216, health: 1920, upgradeCost: 50000 },
+                    { level: 10, damage: 238, health: 2112, upgradeCost: 100000 }
+                ],
+                strategyTips: [
+                    "Protect the egg for resurrection",
+                    "Great in air-focused decks",
+                    "High damage output for cost"
+                ],
+                quickStats: {
+                    deployTime: "1 sec",
+                    attackSpeed: "1.2 sec",
+                    special: "Rebirth"
+                },
+                relatedCards: ["Baby Dragon", "Inferno Dragon", "Lava Hound"]
+            }
+        ];
 
-  <script>
-    // Enhanced card data with descriptions and abilities
-    const cards = [
-      {
-        name: "Tower Princess",
-        type: "Tower Troop",
-        rarity: "common",
-        img: "img/Tower-princess.png",
-        stats: { attack: 75, defense: 60, cost: 4, speed: "Medium" },
-        description: "The Tower Princess is a long-range support unit that can target both ground and air units from the safety of your towers. She provides excellent defensive capabilities.",
-        abilities: [
-          "Long range attack (6.5 tiles)",
-          "Can target both ground and air units",
-          "Spawns on your Princess Towers"
-        ]
-      },
-      {
-        name: "Cannoneer",
-        type: "Tower Troop",
-        rarity: "epic",
-        img: "img/Cannoneer.png",
-        stats: { attack: 90, defense: 85, cost: 5, speed: "Slow" },
-        description: "The Cannoneer is a powerful defensive unit that deals massive damage to ground troops. His cannonballs can knock back medium-sized units.",
-        abilities: [
-          "High single-target damage",
-          "Knockback effect on hit",
-          "Only targets ground units"
-        ]
-      },
-      {
-        name: "Dagger Duchess",
-        type: "Tower Troop",
-        rarity: "legendary",
-        img: "img/Dagger_Duchess.png",
-        stats: { attack: 120, defense: 70, cost: 6, speed: "Fast" },
-        description: "The Dagger Duchess is a swift assassin who throws poisoned daggers at her enemies. Her attacks apply a damage-over-time poison effect.",
-        abilities: [
-          "Applies poison effect (3 seconds)",
-          "Very fast movement speed",
-          "Throws two daggers at once"
-        ]
-      },
-      {
-        name: "Royale Chef",
-        type: "Support",
-        rarity: "rare",
-        img: "img/Royale_Chef_1.png",
-        stats: { attack: 65, defense: 80, cost: 3, speed: "Medium" },
-        description: "The Royale Chef throws pots of hot soup at enemies, dealing area damage. He can also heal nearby friendly troops with special recipes.",
-        abilities: [
-          "Splash damage attack",
-          "Heals nearby friendly troops",
-          "Throws multiple soup pots"
-        ]
-      },
-      {
-        name: "Ice Wizard",
-        type: "Troop",
-        rarity: "legendary",
-        img: "img/Ice_Wizard_info.png",
-        stats: { attack: 70, defense: 60, cost: 3, speed: "Medium" },
-        description: "The Ice Wizard slows down enemies with his frosty attacks. He's excellent for crowd control and defending against swarms.",
-        abilities: [
-          "Slows enemy movement and attack speed",
-          "Can hit multiple targets",
-          "Freezes units after consecutive hits"
-        ]
-      },
-      {
-        name: "Mega Knight",
-        type: "Troop",
-        rarity: "epic",
-        img: "img/Mega_Knight_4.png",
-        stats: { attack: 150, defense: 180, cost: 7, speed: "Medium" },
-        description: "The Mega Knight leaps into battle, dealing area damage on impact. He's a tanky unit that excels at taking out groups of enemies.",
-        abilities: [
-          "Leap attack with spawn damage",
-          "Splash damage on normal attacks",
-          "High hitpoints for survivability"
-        ]
-      },
-      {
-        name: "Archers",
-        type: "Troop",
-        rarity: "common",
-        img: "img/Archer_Aiming.png",
-        stats: { attack: 50, defense: 40, cost: 3, speed: "Medium" },
-        description: "A pair of Archers that can target both ground and air units. They provide reliable ranged support from a distance.",
-        abilities: [
-          "Two units for the price of one",
-          "Target both ground and air",
-          "Fast attack speed"
-        ]
-      },
+        const container = document.getElementById("cards-container");
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cardDetailsPage = document.getElementById('cardDetailsPage');
+        const backToMainBtn = document.getElementById('backToMainBtn');
+        const cardDetailsContainer = document.getElementById('cardDetailsContainer');
 
-      {
-        name: "Skeletons",
-        type: "Troop",
-        rarity: "common",
-        img: "img/Skeletons.png",
-        stats: { attack: 40, defense: 30, cost: 1, speed: "Very Fast" },
-        description: "A group of weak skeletons that spawn quickly. Useful for distraction and cheap cycle.",
-        abilities: [
-          "Very cheap elixir cost",
-          "Distracts enemy troops",
-          "Quick spawn speed"
-        ]
-      }, {
-        name: "Knight",
-        type: "Troop",
-        rarity: "common",
-        img: "img/Knight.png",
-        stats: { attack: 70, defense: 150, cost: 3, speed: "Medium" },
-        description: "A sturdy melee fighter — great as mini‑tank or defensive unit.",
-        abilities: [
-          "Decent survivability",
-          "Good for defense or support pushes",
-          "Solid melee damage"
-        ]
-      },
-      {
-        name: "Ice Spirit",
-        type: "Troop / Support",
-        rarity: "common",
-        img: "img/Ice_Spirit.png",
-        stats: { attack: 30, defense: 20, cost: 1, speed: "Very Fast" },
-        description: "Freezes and damages nearby enemies when deployed — great for stalling or support.",
-        abilities: [
-          "Freezes enemy troops briefly",
-          "Cheap elixir cost",
-          "Quick deployment"
-        ]
-      },
-      {
-        name: "Goblin Gang",
-        type: "Troop",
-        rarity: "common",
-        img: "img/Goblin_Gang.png",
-        stats: { attack: 60, defense: 50, cost: 3, speed: "Fast" },
-        description: "Spawns a mix of melee Goblins and Spear Goblins — versatile swarm unit.",
-        abilities: [
-          "Ground and air coverage",
-          "Swarm potential",
-          "Cost-effective defense/offense"
-        ]
-      },
-      {
-        name: "Zap",
-        type: "Spell",
-        rarity: "common",
-        img: "img/Zap.png",
-        stats: { attack: 100, defense: 0, cost: 2, speed: "Instant" },
-        description: "Deals damage and briefly stuns enemy troops and buildings — great for clearing swarms or resetting threats.",
-        abilities: [
-          "Instant damage + stun",
-          "Clears low-health swarms",
-          "Resets charging / special attackers"
-        ]
-      },
-      {
-        name: "Arrows",
-        type: "Spell",
-        rarity: "common",
-        img: "img/Arrows.png",
-        stats: { attack: 80, defense: 0, cost: 3, speed: "Instant" },
-        description: "Shoots a volley of arrows that damage all ground & air units in a wide area — ideal against swarms.",
-        abilities: [
-          "Area damage (ground & air)",
-          "Good for swarm control",
-          "Covers large radius"
-        ]
-      },
-      {
-        name: "Hog Rider",
-        type: "Troop / Win‑Condition",
-        rarity: "rare",
-        img: "img/Hog_Rider.png",
-        stats: { attack: 110, defense: 90, cost: 4, speed: "Fast" },
-        description: "Charges directly toward enemy towers — a classic win‑condition unit.",
-        abilities: [
-          "Targets buildings",
-          "High speed charge",
-          "Tower pressure & chip damage"
-        ]
-      },
-      {
-        name: "Fireball",
-        type: "Spell",
-        rarity: "rare",
-        img: "img/Fireball.png",
-        stats: { attack: 120, defense: 0, cost: 4, speed: "Instant" },
-        description: "Deals heavy area damage — useful against medium‑health troops and tower chip damage.",
-        abilities: [
-          "Splash area damage",
-          "Takes out medium-health troops",
-          "Tower chip potential"
-        ]
-      },
-      {
-        name: "Minions",
-        type: "Troop",
-        rarity: "common",
-        img: "img/Minions.png",
-        stats: { attack: 50, defense: 40, cost: 3, speed: "Fast" },
-        description: "A trio of flying units — good for air support and defense against ground threats.",
-        abilities: [
-          "Air unit — avoids ground-only attackers",
-          "Group damage output",
-          "Versatile offense or defense"
-        ]
-      },
-      {
-        name: "Cannon",
-        type: "Building",
-        rarity: "common",
-        img: "img/Cannon.png",
-        stats: { attack: 90, defense: 200, cost: 3, speed: "Fixed" },
-        description: "Defensive building that targets ground troops — good cheap defense against tanks and pushes.",
-        abilities: [
-          "Stationary defense",
-          "Good against tanks",
-          "Cost-effective building"
-        ]
-      },
-      // champion cards
-      {
-        name: "Golden Knight",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Golden_Knight_card_render.png",
-        stats: { attack: 180, defense: 150, cost: 7, speed: "Fast" },
-        description: "The Golden Knight charges through enemies, dealing damage to all units in his path. His shield blocks the first attack he receives.",
-        abilities: [
-          "Charge attack through multiple enemies",
-          "Shield that blocks first attack",
-          "Ability to dash to distant targets"
-        ]
-      },
-      {
-        name: "Archer Queen",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Archer_Queen.png",
-        stats: { attack: 200, defense: 120, cost: 5, speed: "Medium" },
-        description: "A deadly ranged Champion who excels at precision attacks. Her Cloaking Cape ability grants brief invisibility and a huge boost to attack speed.",
-        abilities: [
-          "Cloaking Cape — becomes invisible and attacks faster for short time",
-          "Targets air and ground",
-          "Strong ranged burst damage"
-        ]
-      },
-      {
-        name: "Skeleton King",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Skeleton_King.png",
-        stats: { attack: 140, defense: 220, cost: 4, speed: "Medium" },
-        description: "A tanky champion who gathers souls of fallen troops. His Soul Summoning ability raises skeletons around him, flooding the battlefield.",
-        abilities: [
-          "Soul Summoning — summons skeletons based on fallen troops",
-          "Good for swarm pressure / distraction",
-          "High survivability"
-        ]
-      },
-      {
-        name: "Mighty Miner",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Mighty_Miner.png",
-        stats: { attack: 160, defense: 130, cost: 4, speed: "Medium" },
-        description: "A versatile Champion that tunnels underground and emerges elsewhere — useful for surprise attacks and lane switching. His ability ‘Explosive Escape’ leaves a bomb behind.",
-        abilities: [
-          "Explosive Escape — burrows and leaves bomb at origin",
-          "Surprise building / tower attacks",
-          "Lane‑switching and tactical flexibility"
-        ]
-      },
-      {
-        name: "Monk",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Monk.png",
-        stats: { attack: 150, defense: 180, cost: 5, speed: "Medium" },
-        description: "A balanced Champion with both offense and defense potential. Works well in ground‑based decks and within supportive pushes.",
-        abilities: [
-          "Ground troop — strong melee attacks",
-          "Good survivability and versatility",
-          "Pairs well with support / swarm cards"
-        ]
-      },
-      {
-        name: "Little Prince",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Little_Prince.png",
-        stats: { attack: 170, defense: 140, cost: 3, speed: "Medium" },
-        description: "A newer Champion card — agile and quick. Offers good value‑cost ratio: decent damage and speed with combined flexibility.",
-        abilities: [
-          "Cost‑efficient trooper for fast pushes",
-          "Balanced offense/defense",
-          "Can support building rushes or ground attacks"
-        ]
-      },
-      {
-        name: "Goblinstein",
-        type: "Champion",
-        rarity: "champion",
-        img: "img/Goblinstein.png",
-        stats: { attack: 180, defense: 160, cost: 5, speed: "Medium" },
-        description: "Champion with a unique theme — uses electricity to damage enemies. His special ability hits multiple enemies around him, good for crowd control and surprise attacks.",
-        abilities: [
-          "Lightning Link — electrifies link, damaging nearby enemies",
-          "Effective against grouped troops",
-          "Great for defense or counter‑push"
-        ]
-      }
+        // Function to render cards
+        function renderCards(filter = 'all') {
+            container.innerHTML = '';
 
-    ];
+            const filteredCards = filter === 'all'
+                ? cards
+                : cards.filter(card => card.rarity === filter);
 
-    const container = document.getElementById("cards-container");
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const modal = document.getElementById('cardModal');
-    const closeModalBtn = document.getElementById('closeModal');
-
-    // Function to render cards
-    function renderCards(filter = 'all') {
-      container.innerHTML = '';
-
-      const filteredCards = filter === 'all'
-        ? cards
-        : cards.filter(card => card.rarity === filter);
-
-      if (filteredCards.length === 0) {
-        container.innerHTML = `
+            if (filteredCards.length === 0) {
+                container.innerHTML = `
           <div class="empty-state">
             <i class="fas fa-search"></i>
             <h3>No cards found</h3>
             <p>Try selecting a different rarity filter</p>
           </div>
         `;
-        return;
-      }
+                return;
+            }
 
-      filteredCards.forEach(card => {
-        const cardDiv = document.createElement("div");
-        cardDiv.className = `card ${card.rarity}`;
+            filteredCards.forEach(card => {
+                const cardDiv = document.createElement("div");
+                cardDiv.className = `card ${card.rarity}`;
 
-        const imgHTML = card.img
-          ? `<img src="${card.img}" alt="${card.name}" onerror="this.src='https://via.placeholder.com/140x140/1A2A56/FFFFFF?text=CR'">`
-          : `<div class="placeholder-img">${card.name.charAt(0)}</div>`;
+                const imgHTML = card.img
+                    ? `<img src="${card.img}" alt="${card.name}" onerror="this.src='https://via.placeholder.com/140x140/1A2A56/FFFFFF?text=CR'">`
+                    : `<div class="placeholder-img">${card.name.charAt(0)}</div>`;
 
-        cardDiv.innerHTML = `
+                cardDiv.innerHTML = `
           <div class="card-img-container">
             ${imgHTML}
           </div>
@@ -1135,124 +3528,266 @@
           </button>
         `;
 
-        container.appendChild(cardDiv);
-      });
+                container.appendChild(cardDiv);
+            });
 
-      // Add event listeners to the new detail buttons
-      document.querySelectorAll('.card-details-btn').forEach(button => {
-        button.addEventListener('click', function () {
-          const cardId = parseInt(this.getAttribute('data-card-id'));
-          showCardDetails(cardId);
+            // Add event listeners to the new detail buttons
+            document.querySelectorAll('.card-details-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const cardId = parseInt(this.getAttribute('data-card-id'));
+                    showCardDetailsPage(cardId);
+                });
+            });
+        }
+
+        // Function to show full-screen card details page
+        function showCardDetailsPage(cardId) {
+            const card = cards[cardId];
+
+            // Set border color based on rarity
+            const borderColor = getRarityColor(card.rarity);
+
+            // Generate level statistics table
+            const levelTableHTML = card.levelStats ? `
+        <table class="level-table">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Damage</th>
+              <th>Health</th>
+              <th>Upgrade Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${card.levelStats.map(level => `
+              <tr>
+                <td>${level.level}</td>
+                <td>${level.damage}</td>
+                <td>${level.health}</td>
+                <td>${level.upgradeCost.toLocaleString()} Gold</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<p>No level data available</p>';
+
+            // Generate character statistics bars
+            const characterStatsHTML = card.characterStats ? `
+        <div class="stats-grid">
+          ${Object.entries(card.characterStats).map(([stat, value]) => `
+            <div class="stat-item">
+              <div class="stat-name">${stat.replace(/([A-Z])/g, ' $1').toUpperCase()}</div>
+              <div class="stat-value-bar">
+                <div class="stat-value-fill" style="width: ${value}%; background: ${getStatColor(value)};"></div>
+              </div>
+              <div class="stat-number">${value}/100</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+            // Generate strategy tips
+            const strategyTipsHTML = card.strategyTips ? `
+        <ul class="tips-list">
+          ${card.strategyTips.map(tip => `
+            <li class="tip-item">
+              <i class="fas fa-lightbulb"></i> ${tip}
+            </li>
+          `).join('')}
+        </ul>
+      ` : '';
+
+            // Generate quick stats
+            const quickStatsHTML = card.quickStats ? `
+        <div class="quick-stats-grid">
+          ${Object.entries(card.quickStats).map(([key, value]) => `
+            <div class="quick-stat">
+              <div class="quick-stat-value">${value}</div>
+              <div class="quick-stat-label">${key.replace(/([A-Z])/g, ' $1').toUpperCase()}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+            // Generate related cards
+            const relatedCardsHTML = card.relatedCards ? `
+        <div class="related-cards-grid">
+          ${card.relatedCards.map(relatedCardName => {
+                const relatedCard = cards.find(c => c.name === relatedCardName);
+                if (!relatedCard) return '';
+                return `
+              <div class="related-card" data-card-name="${relatedCardName}">
+                <img class="related-card-img" src="${relatedCard.img || 'https://via.placeholder.com/80x80/1A2A56/FFFFFF?text=CR'}" 
+                     alt="${relatedCardName}" 
+                     onerror="this.src='https://via.placeholder.com/80x80/1A2A56/FFFFFF?text=CR'">
+                <div class="related-card-name">${relatedCardName}</div>
+                <div class="related-card-rarity">${relatedCard.rarity.toUpperCase()}</div>
+              </div>
+            `;
+            }).join('')}
+        </div>
+      ` : '';
+
+            // Build the complete details page
+            cardDetailsContainer.innerHTML = `
+        <div class="card-details-header">
+          <div class="details-image-container">
+            <img class="details-card-img" 
+                 src="${card.img || 'https://via.placeholder.com/250x250/1A2A56/FFFFFF?text=CR'}" 
+                 alt="${card.name}"
+                 style="border-color: ${borderColor}">
+          </div>
+          <div class="details-header-info">
+            <h1 class="details-title">${card.name}</h1>
+            <div class="details-type">${card.type}</div>
+            <div class="details-rarity ${card.rarity}">${card.rarity.toUpperCase()}</div>
+            <p class="details-description">${card.description}</p>
+          </div>
+        </div>
+
+        <div class="details-sections">
+          <!-- Character Statistics -->
+          <div class="details-section">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> Character Statistics</h2>
+            ${characterStatsHTML}
+          </div>
+
+          <!-- Level Statistics -->
+          <div class="details-section">
+            <h2 class="section-title"><i class="fas fa-level-up-alt"></i> Level Statistics</h2>
+            ${levelTableHTML}
+          </div>
+
+          <!-- Strategy Tips -->
+          <div class="details-section">
+            <h2 class="section-title"><i class="fas fa-chess-knight"></i> Strategy Tips</h2>
+            ${strategyTipsHTML}
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="details-section">
+            <h2 class="section-title"><i class="fas fa-bolt"></i> Quick Stats</h2>
+            ${quickStatsHTML}
+            <div style="margin-top: 20px;">
+              <div class="stat-item">
+                <div class="stat-name">ELIXIR COST</div>
+                <div class="stat-number">${card.stats.cost}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-name">DEPLOY SPEED</div>
+                <div class="stat-number">${card.stats.speed}</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-name">TARGETS</div>
+                <div class="stat-number">${card.stats.targets || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Abilities -->
+          <div class="details-section">
+            <h2 class="section-title"><i class="fas fa-star"></i> Special Abilities</h2>
+            <div style="margin-top: 15px;">
+              ${card.abilities ? card.abilities.map((ability, index) => `
+                <div class="tip-item">
+                  <i class="fas fa-bolt"></i> ${ability}
+                </div>
+              `).join('') : '<p>No special abilities</p>'}
+            </div>
+          </div>
+
+          <!-- Related Cards -->
+          <div class="details-section">
+            <h2 class="section-title"><i class="fas fa-link"></i> Related Cards</h2>
+            ${relatedCardsHTML}
+          </div>
+        </div>
+      `;
+
+            // Show the details page
+            cardDetailsPage.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Add event listeners to related cards
+            cardDetailsContainer.querySelectorAll('.related-card').forEach(relatedCard => {
+                relatedCard.addEventListener('click', function () {
+                    const cardName = this.getAttribute('data-card-name');
+                    const foundCard = cards.find(c => c.name === cardName);
+                    if (foundCard) {
+                        const cardId = cards.indexOf(foundCard);
+                        showCardDetailsPage(cardId);
+                    }
+                });
+            });
+        }
+
+        // Helper function to get rarity color
+        function getRarityColor(rarity) {
+            const colors = {
+                common: '#D4D4D4',
+                rare: '#FFA500',
+                epic: '#9B3BFF',
+                legendary: '#F7E7A9',
+                champion: '#FFCC00'
+            };
+            return colors[rarity] || '#D4D4D4';
+        }
+
+        // Helper function to get stat bar color
+        function getStatColor(value) {
+            if (value >= 80) return '#4CAF50'; // Green for high values
+            if (value >= 60) return '#FF9800'; // Orange for medium-high
+            if (value >= 40) return '#FFC107'; // Yellow for medium
+            return '#F44336'; // Red for low values
+        }
+
+        // Back to main page function
+        function backToMainPage() {
+            cardDetailsPage.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event listeners
+        backToMainBtn.addEventListener('click', backToMainPage);
+
+        // Filter button functionality
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+                renderCards(filter);
+            });
         });
-      });
-    }
 
-    // Function to show card details in modal
-    function showCardDetails(cardId) {
-      const card = cards[cardId];
+        // Initialize with all cards
+        renderCards();
 
-      // Update modal content with card data
-      document.getElementById('modalCardName').textContent = card.name;
-      document.getElementById('modalCardType').textContent = card.type;
-      document.getElementById('modalCardRarity').textContent = card.rarity.toUpperCase();
-      document.getElementById('modalCardDescription').textContent = card.description;
+        // Add some visual effects on load
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
 
-      // Update stats
-      document.getElementById('modalAttackStat').textContent = card.stats.attack;
-      document.getElementById('modalDefenseStat').textContent = card.stats.defense;
-      document.getElementById('modalElixirStat').textContent = card.stats.cost;
-      document.getElementById('modalSpeedStat').textContent = card.stats.speed;
-
-      // Update abilities
-      const abilities = card.abilities || ["No special abilities listed", "Standard unit"];
-      document.getElementById('modalAbility1').textContent = abilities[0] || "No ability specified";
-      document.getElementById('modalAbility2').textContent = abilities[1] || "Standard unit behavior";
-
-      // Update image
-      const modalImg = document.getElementById('modalCardImage');
-      modalImg.src = card.img || 'https://via.placeholder.com/220x220/1A2A56/FFFFFF?text=CR';
-      modalImg.alt = card.name;
-
-      // Set modal rarity color
-      const modalRarity = document.getElementById('modalCardRarity');
-      modalRarity.className = 'modal-rarity';
-      modalRarity.classList.add(card.rarity);
-
-      // Set modal image border based on rarity
-      modalImg.style.borderColor = getRarityColor(card.rarity);
-
-      // Show the modal
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Prevent scrolling
-    }
-
-    // Helper function to get rarity color
-    function getRarityColor(rarity) {
-      const colors = {
-        common: '#D4D4D4',
-        rare: '#FFA500',
-        epic: '#9B3BFF',
-        legendary: '#F7E7A9',
-        champion: '#FFCC00'
-      };
-      return colors[rarity] || '#D4D4D4';
-    }
-
-    // Close modal function
-    function closeModal() {
-      modal.classList.remove('active');
-      document.body.style.overflow = 'auto'; // Re-enable scrolling
-    }
-
-    // Close modal when clicking close button or overlay
-    closeModalBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    // Close modal with Escape key
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
-      }
-    });
-
-    // Filter button functionality
-    filterButtons.forEach(button => {
-      button.addEventListener('click', function () {
-        // Update active button
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        this.classList.add('active');
-
-        // Get filter value and render cards
-        const filter = this.getAttribute('data-filter');
-        renderCards(filter);
-      });
-    });
-
-    // Initialize with all cards
-    renderCards();
-
-    // Add some visual effects on load
-    document.addEventListener('DOMContentLoaded', function () {
-      // Animate cards on load
-      setTimeout(() => {
-        const cards = document.querySelectorAll('.card');
-        cards.forEach((card, index) => {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
-
-          setTimeout(() => {
-            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, index * 100);
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 300);
         });
-      }, 300);
-    });
-  </script>
+
+        // Close details page with Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && cardDetailsPage.classList.contains('active')) {
+                backToMainPage();
+            }
+        });
+    </script>
 </body>
 
 </html>
